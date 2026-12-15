@@ -161,8 +161,7 @@ def validar_registro(registro: dict) -> list[str]:
             problemas.append(f"registro {rid}: {campo_data} não é data real AAAA-MM-DD: {valor}")
     temas = registro.get("temas")
     if temas is not None and (
-        not isinstance(temas, list) or len(temas) > 20
-        or any(not isinstance(t, str) or len(t) > 100 for t in temas)
+        not isinstance(temas, list) or len(temas) > 20 or any(not isinstance(t, str) or len(t) > 100 for t in temas)
     ):
         problemas.append(f"registro {rid}: temas deve ser lista de até 20 strings curtas")
     for campo_texto in ("antes", "depois", "natureza"):
@@ -202,9 +201,7 @@ def validar_snapshot(dados: dict) -> list[str]:
 
 
 def hash_registro(registro: dict) -> str:
-    return hashlib.sha256(
-        json.dumps(registro, sort_keys=True, ensure_ascii=False).encode()
-    ).hexdigest()
+    return hashlib.sha256(json.dumps(registro, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 
 
 def verificar_hashes(dados: dict, meta: dict) -> list[str]:
