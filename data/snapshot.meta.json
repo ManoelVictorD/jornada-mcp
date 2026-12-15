@@ -1,0 +1,63 @@
+{
+  "versao": "2026.12.15",
+  "total_registros": 16,
+  "por_categoria": {
+    "calendario": 3,
+    "esocial": 2,
+    "estimativa": 1,
+    "ferias_coletivas": 2,
+    "folgas": 2,
+    "jornada": 3,
+    "licenca_paternidade": 3
+  },
+  "confirmadas": 13,
+  "a_verificar": 3,
+  "fontes": [
+    {
+      "nome": "Pauta aprovada do lote GitHub 15/12/2026 (registro de 13/12/2026)",
+      "data": "2026-12-13"
+    }
+  ],
+  "hashes": {
+    "jornada-42h-2026-12-16": "f2edf09189e337f23de8cdc5a5059828a6b7da77ea74e24e75edaab89b75a614",
+    "folgas-2-2026-12-16": "95d59d771ad52756493aa9f88305bb4ea8f5045f9d409bebafeee73be0f9d450",
+    "licenca-paternidade-10-dias-2027": "b8237e4ad2c4f8e679893ea42709f8a0efb1030c9214a0be4355dd32dba56026",
+    "ferias-coletivas-dezembro": "39ebd294fbb84b862748d283246413bfea6ab6e473b18e8f6167d915d7ad1b23",
+    "esocial-dezembro": "547053a14da9cd89b101e19af3f4d6b79ee1ff96485058192373ea0c899f7e48",
+    "sequencia-de-mudancas": "8f459a1e0de4bf4ee7115b5df825560d7cba62a1daea8dd8e01bf0c651df5c4a",
+    "antes-depois-16-12": "a929a67243c1411df8c6163b13e1ac3626bcafc8f69d31c51cb4a7fbfb612045",
+    "antes-depois-01-01-2027": "9f0b6ee2096086b6b7d8199315ba272aa6e9aa75c62533e27e99fbbbd3b794e9",
+    "estimativa-nao-e-fato": "988d8f10c6ea261d55d1340a916ee4a8a0edae791f4a15761a5be32039046731",
+    "escala-conferir-42h": "d9bb183b237e8b68fa0ecdb804cf5cbd29f095153c52d1b0e247418d447b60a8",
+    "escala-conferir-folgas": "f8e564aadf7dfe90ace7e10c78131034d6c5d68e9ac90e3699bcead47ceda915",
+    "pme-planejar-dezembro": "ad61eef5819aec8b4960b4abc26ca2a8ad8671ac7482fcbd4c933a6c51bbec3f",
+    "trabalhador-conferir": "1686ec291e745cc793c4066666ae2cffd79036e90617aaa96c81064fdc8f2e5c",
+    "av-ferias-coletivas-prazos": "5fc1e315e28ec343650ad1598b9f4a53ae69901347cb26d56af93d53554a80ab",
+    "av-esocial-eventos": "850e236048f1b20bec082b9701084c177e898744b90f11fc68aa367172e5bece",
+    "av-transicao-licenca": "5d0a3b5c43527b3f4b1fc2215afc771aa204f20bd888a0f04a5f6f386404f5c0"
+  },
+  "diff": {
+    "anterior": null,
+    "adicionados": [
+      "jornada-42h-2026-12-16",
+      "folgas-2-2026-12-16",
+      "licenca-paternidade-10-dias-2027",
+      "ferias-coletivas-dezembro",
+      "esocial-dezembro",
+      "sequencia-de-mudancas",
+      "antes-depois-16-12",
+      "antes-depois-01-01-2027",
+      "estimativa-nao-e-fato",
+      "escala-conferir-42h",
+      "escala-conferir-folgas",
+      "pme-planejar-dezembro",
+      "trabalhador-conferir",
+      "av-ferias-coletivas-prazos",
+      "av-esocial-eventos",
+      "av-transicao-licenca"
+    ],
+    "alterados": [],
+    "removidos": [],
+    "notas": "Versão inicial (15/12/2026), só a partir da pauta aprovada; sem artigo/fonte inventados."
+  }
+}

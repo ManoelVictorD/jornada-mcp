@@ -1,0 +1,50 @@
+:root{
+  --ameixa:#4a1942; --ameixa-escura:#2b0f27; --coral:#e4572e; --coral-suave:#fff1e8;
+  --papel:#fff7ed; --texto:#2d1b2e; --muted:#6d5a6e; --borda:#e3c8dc; --lilas:#f3e8f5;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--papel);color:var(--texto);line-height:1.55}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif}
+.topo{background:linear-gradient(120deg,var(--ameixa-escura),var(--ameixa));color:#fff}
+.topo-inner{max-width:1080px;margin:0 auto;padding:22px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.marca{display:flex;gap:14px;align-items:center}
+.marca-selo{background:var(--coral);color:#fff;font-weight:800;border-radius:50%;width:56px;height:56px;display:grid;place-items:center;font-size:18px}
+.marca h1{margin:0;font-size:30px}
+.subtitulo{margin:2px 0 0;opacity:.88}
+.acoes{display:flex;gap:10px;flex-wrap:wrap}
+.botao{display:inline-block;padding:10px 16px;border-radius:999px;border:0;cursor:pointer;font-weight:700;text-decoration:none;font-size:15px}
+.botao-claro{background:#fff;color:var(--ameixa-escura)}
+.botao-coral{background:var(--coral);color:#fff}
+.botao-ameixa{background:var(--ameixa);color:#fff}
+main{max-width:1080px;margin:0 auto;padding:28px 20px 40px}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:22px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+.kicker{text-transform:uppercase;letter-spacing:.08em;font-size:13px;font-weight:800;color:var(--coral)}
+.hero h2{font-size:34px;line-height:1.15;margin:6px 0 12px}
+.hero-cartao{background:var(--coral-suave);border:1px solid #f5c6ae;border-radius:18px;padding:20px}
+.hero-aviso{font-size:14px;color:var(--muted)}
+.numeros{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+@media(max-width:760px){.numeros{grid-template-columns:repeat(2,1fr)}}
+.numeros div{background:#fff;border:1px solid var(--borda);border-radius:14px;padding:12px}
+.numeros dt{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.numeros dd{margin:4px 0 0;font-size:20px;font-weight:800;color:var(--ameixa)}
+.secao{margin-top:38px}
+.secao-desc{color:var(--muted)}
+.grade-ferramentas{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.cartao-tool{border:1px solid var(--borda);border-radius:14px;padding:16px;background:#fff}
+.cartao-tool code{color:var(--ameixa);font-weight:700}
+.abas{display:flex;gap:8px;flex-wrap:wrap}
+.aba{padding:9px 14px;border-radius:999px;border:1px solid var(--borda);background:#fff;cursor:pointer;font-weight:700}
+.aba.ativa{background:var(--ameixa);color:#fff}
+.painel{border:1px solid var(--borda);border-radius:16px;padding:18px;margin-top:14px;background:#fff}
+.oculto{display:none}
+.linha-form{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+input,select{padding:10px 12px;border:1px solid var(--borda);border-radius:10px;font-size:15px;background:#fff;color:var(--texto)}
+#busca{flex:1;min-width:220px}
+.dica{color:var(--muted);font-size:14px}
+.resultado{margin-top:16px;display:grid;gap:12px}
+.item{background:var(--lilas);border:1px solid var(--borda);border-radius:14px;padding:16px}
+.item h4{margin:0 0 6px}
+.fonte{font-size:13px;color:var(--muted)}
+.codigo{background:var(--ameixa-escura);color:#f3e8f5;border-radius:14px;padding:18px;overflow:auto}
+.rodape{text-align:center;color:var(--muted);padding:24px}

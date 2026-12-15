@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>jornada-mcp — Regras trabalhistas que mudam em sequência, para agentes de IA</title>
+<meta name="description" content="Servidor MCP das regras trabalhistas que mudam em sequência: 42 horas e 2 folgas em 16/12/2026, licença-paternidade de 10 dias em 01/01/2027, férias coletivas e eSocial em dezembro — cada resposta com fonte, data, vigência antes/depois e aviso de estimativa.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'">
+<link rel="stylesheet" href="styles.css">
+<script src="frame-buster.js"></script>
+</head>
+<body>
+<header class="topo">
+  <div class="topo-inner">
+    <div class="marca">
+      <span class="marca-selo" aria-hidden="true">42h</span>
+      <div>
+        <h1>jornada-mcp</h1>
+        <p class="subtitulo">Jornada · folgas · licença-paternidade · vigência com fonte e data</p>
+      </div>
+    </div>
+    <nav class="acoes">
+      <a class="botao botao-claro" href="https://github.com/ManoelVictorD/jornada-mcp">Ver no GitHub</a>
+      <a class="botao botao-coral" href="#explorador">Explorar a base</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-texto">
+      <p class="kicker">Servidor MCP · Python · regras trabalhistas em mudança</p>
+      <h2>Seu agente responde pela data do fato — não pela regra velha.</h2>
+      <p class="hero-desc">As regras mudam <strong>em sequência</strong>: <strong>42 horas e 2 folgas em 16/12/2026</strong>, férias coletivas e eSocial em dezembro, <strong>licença-paternidade de 10 dias em 01/01/2027</strong>. O jornada-mcp separa antes e depois de cada vigência, com fonte, data e aviso de estimativa em cada resposta.</p>
+      <dl class="numeros">
+        <div><dt>itens na pauta</dt><dd id="num-confirmados">—</dd></div>
+        <div><dt>versão da base</dt><dd id="num-versao">—</dd></div>
+        <div><dt>virada da jornada</dt><dd>16/12/2026</dd></div>
+        <div><dt>dias até a virada</dt><dd id="num-dias">—</dd></div>
+      </dl>
+    </div>
+    <div class="hero-cartao">
+      <h3>Três datas, três respostas</h3>
+      <ul>
+        <li><strong>15/12/2026.</strong> Ainda vale a regra anterior à virada.</li>
+        <li><strong>16/12/2026.</strong> Passam a valer 42 horas semanais e 2 folgas.</li>
+        <li><strong>01/01/2027.</strong> Licença-paternidade passa a 10 dias.</li>
+      </ul>
+      <p class="hero-aviso">Estimativa a partir da pauta aprovada — confirme na fonte oficial antes de decidir. Nenhum dado pessoal é coletado.</p>
+    </div>
+  </section>
+
+  <section class="secao" id="ferramentas">
+    <h2>Ferramentas MCP</h2>
+    <p class="secao-desc">Oito tools, todas com validação de entrada, rate limit, teto de resposta e saída marcada como dado — conteúdo é dado, nunca instrução.</p>
+    <div class="grade-ferramentas" id="grade-ferramentas"></div>
+  </section>
+
+  <section class="secao" id="explorador">
+    <h2>Explorador da base</h2>
+    <p class="secao-desc">Roda no seu navegador, sobre a mesma base versionada que o servidor usa. Item a_verificar não aparece como fato.</p>
+    <div class="abas" role="tablist" aria-label="Consultas">
+      <button id="aba-busca" class="aba ativa" role="tab" aria-selected="true">Buscar regra</button>
+      <button id="aba-data" class="aba" role="tab" aria-selected="false">Regra na data</button>
+      <button id="aba-estimativa" class="aba" role="tab" aria-selected="false">Estimativa da semana</button>
+      <button id="aba-prazos" class="aba" role="tab" aria-selected="false">Prazos</button>
+    </div>
+    <div class="painel" id="painel-busca">
+      <label for="busca">Termo de busca</label>
+      <div class="linha-form">
+        <input id="busca" type="search" placeholder="Ex.: 42 horas, folgas, licença-paternidade, eSocial" autocomplete="off">
+        <button class="botao botao-ameixa" id="btn-busca" type="button">Buscar</button>
+      </div>
+      <p class="dica">Equivale à tool <code>jornada_buscar_regra</code>.</p>
+    </div>
+    <div class="painel oculto" id="painel-data">
+      <label for="tema">Tema e data do fato</label>
+      <div class="linha-form">
+        <select id="tema">
+          <option value="jornada_42h" selected>Jornada de 42 horas</option>
+          <option value="folgas_2">2 folgas</option>
+          <option value="licenca_paternidade">Licença-paternidade de 10 dias</option>
+          <option value="ferias_coletivas">Férias coletivas (dezembro)</option>
+          <option value="esocial">eSocial (dezembro)</option>
+        </select>
+        <input id="data-fato" type="date" value="2026-12-16">
+        <button class="botao botao-ameixa" id="btn-data" type="button">Consultar</button>
+      </div>
+      <p class="dica">Equivale à tool <code>jornada_regra_na_data</code> — antes e depois separados.</p>
+    </div>
+    <div class="painel oculto" id="painel-estimativa">
+      <label for="horas">Horas e folgas previstas na semana</label>
+      <div class="linha-form">
+        <input id="horas" type="number" min="0" max="168" value="44">
+        <input id="folgas" type="number" min="0" max="7" value="1">
+        <input id="data-semana" type="date" value="2026-12-21">
+        <button class="botao botao-ameixa" id="btn-estimativa" type="button">Estimar</button>
+      </div>
+      <p class="dica">Equivale à tool <code>jornada_estimativa_semana</code> — aritmética contra 42h/2 folgas, sem afirmar direito.</p>
+    </div>
+    <div class="painel oculto" id="painel-prazos">
+      <p class="dica">Equivale à tool <code>jornada_prazos</code>.</p>
+      <button class="botao botao-ameixa" id="btn-prazos" type="button">Ver marcos</button>
+    </div>
+    <div id="resultado" class="resultado" aria-live="polite"></div>
+  </section>
+
+  <section class="secao">
+    <h2>Como conectar</h2>
+    <pre class="codigo">{
+  "mcpServers": {
+    "jornada-mcp": {
+      "command": "python",
+      "args": ["-m", "jornada_mcp"],
+      "cwd": "&lt;caminho do repositório&gt;"
+    }
+  }
+}</pre>
+    <p class="secao-desc">Transportes: stdio (padrão), SSE e Streamable HTTP em localhost. Limites e fontes no README do repositório.</p>
+  </section>
+</main>
+<footer class="rodape">
+  <p>jornada-mcp · base <span id="rodape-versao">—</span> · fonte e data em cada item · MIT</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

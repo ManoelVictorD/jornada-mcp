@@ -1,0 +1,278 @@
+{
+  "formato": "jornada-mcp-base/1",
+  "versao": "2026.12.15",
+  "gerado_em": "2026-12-15",
+  "aviso": "Base montada só a partir da pauta aprovada do lote 15/12/2026, sem artigo nem fonte oficial acrescentados. Toda resposta é estimativa a confirmar na fonte oficial vigente; não é consultoria trabalhista.",
+  "registros": [
+    {
+      "id": "jornada-42h-2026-12-16",
+      "categoria": "jornada",
+      "titulo": "Jornada de 42 horas semanais a partir de 16/12/2026",
+      "resumo": "A pauta aprovada registra a mudança da jornada para 42 horas semanais em 16/12/2026. Antes dessa data vale a regra anterior; a partir dela, a referência passa a ser 42 horas. Confirme na fonte oficial antes de decidir.",
+      "temas": [
+        "42 horas",
+        "jornada semanal",
+        "16/12/2026"
+      ],
+      "fonte_nome": "Pauta aprovada do lote GitHub 15/12/2026 (registro de 13/12/2026)",
+      "fonte_data": "2026-12-13",
+      "status": "confirmada_na_pauta",
+      "versao": "2026.12.15",
+      "natureza": "estimativa_a_confirmar_na_fonte_oficial",
+      "vigencia_inicio": "2026-12-16",
+      "antes": "Regra anterior à mudança (valor não registrado nesta base).",
+      "depois": "42 horas semanais."
+    },
+    {
+      "id": "folgas-2-2026-12-16",
+      "categoria": "folgas",
+      "titulo": "2 folgas a partir de 16/12/2026",
+      "resumo": "A pauta aprovada registra 2 folgas junto da jornada de 42 horas, com vigência em 16/12/2026. A base não afirma como as folgas se distribuem na escala; confirme na fonte oficial.",
+      "temas": [
+        "2 folgas",
+        "folga",
+        "escala"
+      ],
+      "fonte_nome": "Pauta aprovada do lote GitHub 15/12/2026 (registro de 13/12/2026)",
+      "fonte_data": "2026-12-13",
+      "status": "confirmada_na_pauta",
+      "versao": "2026.12.15",
+      "natureza": "estimativa_a_confirmar_na_fonte_oficial",
+      "vigencia_inicio": "2026-12-16",
+      "antes": "Regra anterior à mudança (distribuição não registrada nesta base).",
+      "depois": "2 folgas."
+    },
+    {
+      "id": "licenca-paternidade-10-dias-2027",
+      "categoria": "licenca_paternidade",
+      "titulo": "Licença-paternidade de 10 dias a partir de 01/01/2027",
+      "resumo": "A pauta aprovada registra licença-paternidade de 10 dias com vigência em 01/01/2027. Antes dessa data vale a regra anterior; a base não afirma requisitos nem forma de contagem.",
+      "temas": [
+        "licença-paternidade",
+        "10 dias",
+        "paternidade"
+      ],
+      "fonte_nome": "Pauta aprovada do lote GitHub 15/12/2026 (registro de 13/12/2026)",
+      "fonte_data": "2026-12-13",
+      "status": "confirmada_na_pauta",
+      "versao": "2026.12.15",
+      "natureza": "estimativa_a_confirmar_na_fonte_oficial",
+      "vigencia_inicio": "2027-01-01",
+      "antes": "Regra anterior à mudança (duração não registrada nesta base).",
+      "depois": "10 dias."
+    },
+    {
+      "id": "ferias-coletivas-dezembro",
+      "categoria": "ferias_coletivas",
+      "titulo": "Férias coletivas entram no gargalo de dezembro",
+      "resumo": "A pauta aprovada aponta férias coletivas como tema de dezembro, no mesmo período das outras mudanças. A base não afirma prazos de aviso nem datas vedadas; confirme na fonte oficial antes de montar o calendário.",
+      "temas": [
+        "férias coletivas",
+        "dezembro",
+        "recesso"
+      ],
+      "fonte_nome": "Pauta aprovada do lote GitHub 15/12/2026 (registro de 13/12/2026)",
+      "fonte_data": "2026-12-13",
+      "status": "confirmada_na_pauta",
+      "versao": "2026.12.15",
+      "natureza": "estimativa_a_confirmar_na_fonte_oficial"
+    },
+    {
+      "id": "esocial-dezembro",
+      "categoria": "esocial",
+      "titulo": "eSocial entra no gargalo de dezembro",
+      "resumo": "A pauta aprovada aponta o eSocial como tema de dezembro, junto de férias coletivas e das mudanças de jornada. A base não afirma eventos nem prazos do eSocial; confirme na fonte oficial.",
+      "temas": [
+        "eSocial",
+        "dezembro",
+        "folha"
+      ],
+      "fonte_nome": "Pauta aprovada do lote GitHub 15/12/2026 (registro de 13/12/2026)",
+      "fonte_data": "2026-12-13",
+      "status": "confirmada_na_pauta",
+      "versao": "2026.12.15",
+      "natureza": "estimativa_a_confirmar_na_fonte_oficial"
+    },
+    {
+      "id": "sequencia-de-mudancas",
+      "categoria": "calendario",
+      "titulo": "As mudanças vêm em sequência, não de uma vez",
+      "resumo": "16/12/2026: 42 horas e 2 folgas. Dezembro: férias coletivas e eSocial. 01/01/2027: licença-paternidade de 10 dias. Quem responde sem separar as datas mistura regra velha com regra nova.",
+      "temas": [
+        "sequência",
+        "calendário",
+        "vigência"
+      ],
+      "fonte_nome": "Pauta aprovada do lote GitHub 15/12/2026 (registro de 13/12/2026)",
+      "fonte_data": "2026-12-13",
+      "status": "confirmada_na_pauta",
+      "versao": "2026.12.15",
+      "natureza": "estimativa_a_confirmar_na_fonte_oficial"
+    },
+    {
+      "id": "antes-depois-16-12",
+      "categoria": "jornada",
+      "titulo": "Antes e depois de 16/12/2026",
+      "resumo": "Até 15/12/2026, a referência é a regra anterior. De 16/12/2026 em diante, a pauta registra 42 horas semanais e 2 folgas. A semana que cruza a data exige separar os dias antes e depois.",
+      "temas": [
+        "antes e depois",
+        "16/12/2026",
+        "transição"
+      ],
+      "fonte_nome": "Pauta aprovada do lote GitHub 15/12/2026 (registro de 13/12/2026)",
+      "fonte_data": "2026-12-13",
+      "status": "confirmada_na_pauta",
+      "versao": "2026.12.15",
+      "natureza": "estimativa_a_confirmar_na_fonte_oficial",
+      "vigencia_inicio": "2026-12-16",
+      "antes": "Regra anterior.",
+      "depois": "42 horas semanais e 2 folgas."
+    },
+    {
+      "id": "antes-depois-01-01-2027",
+      "categoria": "licenca_paternidade",
+      "titulo": "Antes e depois de 01/01/2027",
+      "resumo": "Até 31/12/2026, a licença-paternidade segue a regra anterior. De 01/01/2027 em diante, a pauta registra 10 dias. A base não afirma regra de transição para quem já estiver afastado.",
+      "temas": [
+        "antes e depois",
+        "01/01/2027",
+        "transição"
+      ],
+      "fonte_nome": "Pauta aprovada do lote GitHub 15/12/2026 (registro de 13/12/2026)",
+      "fonte_data": "2026-12-13",
+      "status": "confirmada_na_pauta",
+      "versao": "2026.12.15",
+      "natureza": "estimativa_a_confirmar_na_fonte_oficial",
+      "vigencia_inicio": "2027-01-01",
+      "antes": "Regra anterior.",
+      "depois": "Licença-paternidade de 10 dias."
+    },
+    {
+      "id": "estimativa-nao-e-fato",
+      "categoria": "estimativa",
+      "titulo": "Toda resposta desta base é estimativa a confirmar",
+      "resumo": "Os dados vêm só da pauta aprovada, sem artigo nem fonte oficial acrescentados. Cada resposta carrega fonte, data e aviso de estimativa; decisão trabalhista exige conferência na fonte oficial vigente.",
+      "temas": [
+        "estimativa",
+        "aviso",
+        "fonte"
+      ],
+      "fonte_nome": "Pauta aprovada do lote GitHub 15/12/2026 (registro de 13/12/2026)",
+      "fonte_data": "2026-12-13",
+      "status": "confirmada_na_pauta",
+      "versao": "2026.12.15",
+      "natureza": "estimativa_a_confirmar_na_fonte_oficial"
+    },
+    {
+      "id": "escala-conferir-42h",
+      "categoria": "jornada",
+      "titulo": "Conferir a escala contra as 42 horas",
+      "resumo": "Some as horas previstas da semana e compare com 42 a partir de 16/12/2026. Diferença positiva é excedente estimado a revisar, não conclusão jurídica.",
+      "temas": [
+        "escala",
+        "conferir",
+        "excedente"
+      ],
+      "fonte_nome": "Pauta aprovada do lote GitHub 15/12/2026 (registro de 13/12/2026)",
+      "fonte_data": "2026-12-13",
+      "status": "confirmada_na_pauta",
+      "versao": "2026.12.15",
+      "natureza": "estimativa_a_confirmar_na_fonte_oficial",
+      "vigencia_inicio": "2026-12-16"
+    },
+    {
+      "id": "escala-conferir-folgas",
+      "categoria": "folgas",
+      "titulo": "Conferir as folgas da escala",
+      "resumo": "Conte as folgas previstas e compare com 2 a partir de 16/12/2026. Faltar folga é sinal estimado para revisar a escala, sem afirmar distribuição obrigatória.",
+      "temas": [
+        "escala",
+        "folgas",
+        "conferir"
+      ],
+      "fonte_nome": "Pauta aprovada do lote GitHub 15/12/2026 (registro de 13/12/2026)",
+      "fonte_data": "2026-12-13",
+      "status": "confirmada_na_pauta",
+      "versao": "2026.12.15",
+      "natureza": "estimativa_a_confirmar_na_fonte_oficial",
+      "vigencia_inicio": "2026-12-16"
+    },
+    {
+      "id": "pme-planejar-dezembro",
+      "categoria": "calendario",
+      "titulo": "PME: dezembro concentra jornada, férias e eSocial",
+      "resumo": "Para a pequena empresa, dezembro junta a virada de 16/12, férias coletivas e eSocial; janeiro traz a licença-paternidade de 10 dias. Planejar mês a mês evita aplicar a regra nova antes da hora.",
+      "temas": [
+        "PME",
+        "planejamento",
+        "dezembro"
+      ],
+      "fonte_nome": "Pauta aprovada do lote GitHub 15/12/2026 (registro de 13/12/2026)",
+      "fonte_data": "2026-12-13",
+      "status": "confirmada_na_pauta",
+      "versao": "2026.12.15",
+      "natureza": "estimativa_a_confirmar_na_fonte_oficial"
+    },
+    {
+      "id": "trabalhador-conferir",
+      "categoria": "calendario",
+      "titulo": "Trabalhador: confira a data antes da regra",
+      "resumo": "A mesma pergunta tem resposta diferente em 15/12/2026, 16/12/2026 e 01/01/2027. Pergunte sempre: qual regra vale na data do fato?",
+      "temas": [
+        "trabalhador",
+        "data",
+        "conferir"
+      ],
+      "fonte_nome": "Pauta aprovada do lote GitHub 15/12/2026 (registro de 13/12/2026)",
+      "fonte_data": "2026-12-13",
+      "status": "confirmada_na_pauta",
+      "versao": "2026.12.15",
+      "natureza": "estimativa_a_confirmar_na_fonte_oficial"
+    },
+    {
+      "id": "av-ferias-coletivas-prazos",
+      "categoria": "ferias_coletivas",
+      "titulo": "Prazos das férias coletivas: a verificar",
+      "resumo": "A pauta aprovada não registra prazos, avisos nem datas das férias coletivas. Este item fica fora das respostas como fato até entrar fonte oficial datada.",
+      "temas": [
+        "férias coletivas",
+        "prazo"
+      ],
+      "fonte_nome": "Pauta aprovada do lote GitHub 15/12/2026 (registro de 13/12/2026)",
+      "fonte_data": "2026-12-13",
+      "status": "a_verificar",
+      "versao": "2026.12.15",
+      "natureza": "estimativa_a_confirmar_na_fonte_oficial"
+    },
+    {
+      "id": "av-esocial-eventos",
+      "categoria": "esocial",
+      "titulo": "Eventos e prazos do eSocial: a verificar",
+      "resumo": "A pauta aprovada não registra eventos nem prazos do eSocial. Este item fica fora das respostas como fato até entrar fonte oficial datada.",
+      "temas": [
+        "eSocial",
+        "prazo"
+      ],
+      "fonte_nome": "Pauta aprovada do lote GitHub 15/12/2026 (registro de 13/12/2026)",
+      "fonte_data": "2026-12-13",
+      "status": "a_verificar",
+      "versao": "2026.12.15",
+      "natureza": "estimativa_a_confirmar_na_fonte_oficial"
+    },
+    {
+      "id": "av-transicao-licenca",
+      "categoria": "licenca_paternidade",
+      "titulo": "Transição da licença-paternidade: a verificar",
+      "resumo": "A pauta aprovada não registra como fica quem já estiver em licença na virada de 01/01/2027. Fora das respostas como fato.",
+      "temas": [
+        "licença-paternidade",
+        "transição"
+      ],
+      "fonte_nome": "Pauta aprovada do lote GitHub 15/12/2026 (registro de 13/12/2026)",
+      "fonte_data": "2026-12-13",
+      "status": "a_verificar",
+      "versao": "2026.12.15",
+      "natureza": "estimativa_a_confirmar_na_fonte_oficial"
+    }
+  ]
+}

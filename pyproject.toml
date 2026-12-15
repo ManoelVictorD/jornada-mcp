@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jornada-mcp"
+version = "1.0.0"
+description = "Servidor MCP das regras trabalhistas que mudam em sequência: 42 horas e 2 folgas em 16/12/2026, licença-paternidade de 10 dias em 01/01/2027, férias coletivas e eSocial em dezembro — cada resposta com fonte, data, vigência antes/depois e aviso de estimativa."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "Manoel Victor Duarte", email = "victorduarterabelo@gmail.com" }]
+keywords = ["mcp", "jornada", "trabalhista", "folgas", "licenca-paternidade", "esocial", "brasil"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Security",
+]
+dependencies = [
+  "mcp==2.3.0",
+  "pydantic==2.14.4",
+  "httpx==0.28.1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest==9.2.0",
+  "pytest-asyncio==1.5.0",
+  "ruff==0.17.7",
+  "bandit==1.9.4",
+  "pip-audit==2.10.1",
+  "hypothesis==6.170.44",
+  "atheris==3.1.0",
+  "playwright==1.57.0",
+]
+
+[project.scripts]
+jornada-mcp = "jornada_mcp.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "S"]
+ignore = ["S101", "S110"]
+
+[tool.bandit]
+exclude_dirs = ["tests", "fuzz"]
+skips = ["B101"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = false
