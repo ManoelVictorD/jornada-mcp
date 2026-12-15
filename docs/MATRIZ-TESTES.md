@@ -10,12 +10,12 @@ Cada camada com teste/evidência, N/A por superfície inexistente ou GAP nomeado
 | Contrato/API | schema das 8 tools conferido no E2E (list_tools, sem campo pessoal) |
 | Sistema | servidor MCP completo via stdio e Streamable HTTP |
 | E2E/UI | E2E MCP real + demo com console silencioso (scripts/check_console.py, A39) |
-| Acessibilidade | demo com labels, abas com aria-selected, aria-live no resultado; axe automatizado: GAP nomeado (dono: mantenedor, próximo ciclo) |
-| Visual/regressão | identidade própria conferida na construção; screenshot diff: GAP nomeado (dono: mantenedor, próximo ciclo) |
-| Performance | resposta local da base em memória; teto de 1 MB (M3) |
+| Acessibilidade | demo com labels, abas com aria-selected, aria-live no resultado; axe automatizado: GAP nomeado (dono Pôti, prazo 2026-12-21) |
+| Visual/regressão | identidade própria conferida na construção; screenshot diff: GAP nomeado (dono Pôti, prazo 2026-12-21) |
+| Performance | GAP nomeado (dono Pôti, prazo 2026-12-21): teto de 1 MB existe, mas latência não é medida |
 | Carga | rate limit de 120/min por tool testado |
 | Estresse | entradas no limite (termo 200, período 366 dias) rejeitadas/aceitas por teste |
-| Soak | N/A por superfície: processo local sem estado nem persistência |
+| Soak | GAP nomeado (dono Pôti, prazo 2026-12-21): transporte HTTP é processo de longa duração, sem teste de soak |
 | Spike | rate limit absorve rajada por tool |
 | Segurança SAST | CodeQL security-extended + Semgrep ERROR + Bandit no CI |
 | Segurança DAST | ZAP baseline contra a demo publicada (gate HIGH) |
@@ -23,16 +23,16 @@ Cada camada com teste/evidência, N/A por superfície inexistente ou GAP nomeado
 | SCA | pip-audit + Trivy + Dependabot + SBOM no CI |
 | Secret scan | Gitleaks histórico completo + TruffleHog verified,unknown + push protection |
 | Fuzz | Atheris em fuzz/fuzz_validate.py + hypothesis nos testes |
-| Pentest | teste adversário de injection/snapshot adulterado; pentest externo: GAP nomeado (dono: mantenedor, ciclo semestral) |
-| Mutação | GAP nomeado (dono: mantenedor, próximo ciclo) — módulos críticos cobertos por fronteiras |
+| Pentest | teste adversário de injection/snapshot adulterado; pentest externo: GAP nomeado (dono Pôti, prazo 2026-12-21 (pentest externo)) |
+| Mutação | GAP nomeado (dono Pôti, prazo 2026-12-21) — módulos críticos cobertos por fronteiras |
 | Property-based | hypothesis: sanitização, busca e validador de registro |
 | Snapshot | base versionada com hashes e diff no meta; check_data no CI |
-| Compatibilidade | Python 3.12 pinado; transportes stdio/SSE/Streamable HTTP |
+| Compatibilidade | Python 3.12 pinado; stdio e Streamable HTTP testados; SSE sem teste: GAP nomeado (dono Pôti, prazo 2026-12-21) |
 | Dispositivo | N/A por superfície: sem sensor/hardware; demo responsiva |
 | Responsivo | breakpoints da demo (hero e números) sem overflow |
 | Offline/PWA | N/A por superfície: demo estática sem service worker nem dado pessoal |
 | Migração/dados | update_snapshot versiona com diff; sem banco |
-| Backup/restore | base no Git com hashes; restore = checkout da versão íntegra |
+| Backup/restore | base no Git com hashes verificados na carga; restore = checkout da versão íntegra; drill datado: GAP nomeado (dono Pôti, prazo 2026-12-21) |
 | Caos/resiliência | base inválida falha alto na carga; erro de argumento vira resposta tratada |
 | Observabilidade | uptime horário abre issue; logs sem dado pessoal por desenho |
 | Aceitação/UAT | critérios da pauta: vigência antes/depois, fonte/data/estimativa por resposta |

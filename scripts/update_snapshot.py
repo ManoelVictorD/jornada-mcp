@@ -29,24 +29,26 @@ def main() -> int:
     meta_path = raiz / "data" / "snapshot.meta.json"
     dados = json.loads(snap_path.read_text(encoding="utf-8"))
     meta_antigo = json.loads(meta_path.read_text(encoding="utf-8"))
-    antigos = {r["id"]: _hash(r) for r in dados["registros"]}
     # Diff é calculado contra os hashes guardados no meta anterior, se houver.
     hashes_antigos = meta_antigo.get("hashes", {})
-    adicionados = sorted(set(antigos) - set(hashes_antigos)) if hashes_antigos else []
-    removidos = sorted(set(hashes_antigos) - set(antigos)) if hashes_antigos else []
-    alterados = sorted(i for i in set(antigos) & set(hashes_antigos) if antigos[i] != hashes_antigos[i])
     dados["versao"] = args.nova_versao
     for r in dados["registros"]:
         r["versao"] = args.nova_versao
+    # Hashes DEPOIS da troca de versão: o meta grava o hash dos registros
+    # finais, senão o próximo diff marca tudo como alterado.
+    novos = {r["id"]: _hash(r) for r in dados["registros"]}
+    adicionados = sorted(set(novos) - set(hashes_antigos)) if hashes_antigos else []
+    removidos = sorted(set(hashes_antigos) - set(novos)) if hashes_antigos else []
+    alterados = sorted(i for i in set(novos) & set(hashes_antigos) if novos[i] != hashes_antigos[i])
     por = collections.Counter(r["categoria"] for r in dados["registros"])
     meta = {
         **meta_antigo,
         "versao": args.nova_versao,
         "total_registros": len(dados["registros"]),
         "por_categoria": dict(sorted(por.items())),
-        "confirmadas": sum(1 for r in dados["registros"] if r["status"] == "confirmada"),
+        "confirmadas": sum(1 for r in dados["registros"] if r["status"] == "confirmada_na_pauta"),
         "a_verificar": sum(1 for r in dados["registros"] if r["status"] == "a_verificar"),
-        "hashes": antigos,
+        "hashes": novos,
         "diff": {
             "anterior": meta_antigo.get("versao"),
             "adicionados": adicionados,

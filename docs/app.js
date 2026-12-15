@@ -80,6 +80,10 @@ function estimativa() {
   const folgas = Number(document.getElementById("folgas").value);
   const data = document.getElementById("data-semana").value;
   if (!data || Number.isNaN(horas) || Number.isNaN(folgas)) return;
+  if (horas < 0 || horas > 168 || !Number.isInteger(folgas) || folgas < 0 || folgas > 7) {
+    mostrarTexto("Estimativa", ["Valores fora da faixa: horas semanais de 0 a 168 e folgas inteiras de 0 a 7."]);
+    return;
+  }
   if (data < "2026-12-16") {
     mostrarTexto("Estimativa da semana de " + data, ["A referência de 42h/2 folgas ainda não vale na pauta nessa data (vigência 16/12/2026); nenhum excedente é afirmado."]);
     return;
@@ -120,6 +124,7 @@ async function iniciar() {
   document.getElementById("btn-estimativa").addEventListener("click", estimativa);
   document.getElementById("btn-prazos").addEventListener("click", prazos);
   const resp = await fetch("data/snapshot.json");
+  if (!resp.ok) throw new Error("snapshot indisponível: " + resp.status);
   base = await resp.json();
   document.getElementById("num-confirmados").textContent = String(confirmados().length);
   document.getElementById("num-versao").textContent = base.versao;
@@ -129,4 +134,4 @@ async function iniciar() {
   document.getElementById("busca").value = "42 horas";
   buscar();
 }
-iniciar();
+iniciar().catch(() => mostrarTexto("Base indisponível", ["Não foi possível carregar a base da demonstração. Tente recarregar a página."]));

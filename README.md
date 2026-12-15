@@ -37,7 +37,7 @@ Demo: **https://manoelvictord.github.io/jornada-mcp/** — catálogo das ferrame
 ## Instalação e conexão
 
 ```bash
-pip install -e .          # a partir do código
+pip install -e .          # a partir do código (só instalação editável é suportada: a base vive em data/ na árvore do repositório)
 python -m jornada_mcp     # stdio (padrão)
 python -m jornada_mcp --transport sse --port 8000
 python -m jornada_mcp --transport streamable-http --port 8000
@@ -93,7 +93,7 @@ Ver [`SECURITY.md`](SECURITY.md) para reportar vulnerabilidades e [`INCIDENT-RES
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
-pip install -r requirements-dev.txt && pip install -e .
+pip install --require-hashes -r requirements-dev.lock && pip install --no-deps --no-build-isolation -e .
 pytest -q                        # testes incl. E2E MCP real (stdio + Streamable HTTP)
 ruff check src tests fuzz scripts && ruff format --check src tests fuzz scripts
 python scripts/check_data.py && python scripts/sync_demo_data.py --check

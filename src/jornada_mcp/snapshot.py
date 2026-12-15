@@ -9,6 +9,7 @@ Item `a_verificar` nunca entra em resposta como fato.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import unicodedata
@@ -151,11 +152,24 @@ def validar_registro(registro: dict) -> list[str]:
     url = str(registro.get("fonte_url", ""))
     if url and not url.startswith("https://"):
         problemas.append(f"registro {rid}: fonte_url deve ser HTTPS")
-    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(registro.get("fonte_data", ""))):
-        problemas.append(f"registro {rid}: fonte_data fora do formato AAAA-MM-DD")
-    vig = registro.get("vigencia_inicio")
-    if vig and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(vig)):
-        problemas.append(f"registro {rid}: vigencia_inicio fora do formato AAAA-MM-DD")
+    for campo_data in ("fonte_data", "vigencia_inicio"):
+        valor = registro.get(campo_data)
+        if campo_data == "vigencia_inicio" and not valor:
+            continue
+        try:
+            date.fromisoformat(str(valor))
+        except ValueError:
+            problemas.append(f"registro {rid}: {campo_data} não é data real AAAA-MM-DD: {valor}")
+    temas = registro.get("temas")
+    if temas is not None and (
+        not isinstance(temas, list) or len(temas) > 20
+        or any(not isinstance(t, str) or len(t) > 100 for t in temas)
+    ):
+        problemas.append(f"registro {rid}: temas deve ser lista de até 20 strings curtas")
+    for campo_texto in ("antes", "depois", "natureza"):
+        valor = registro.get(campo_texto)
+        if valor is not None and (not isinstance(valor, str) or len(valor) > 2000):
+            problemas.append(f"registro {rid}: {campo_texto} deve ser string de até 2000 caracteres")
     return problemas
 
 
@@ -188,6 +202,30 @@ def validar_snapshot(dados: dict) -> list[str]:
     return problemas
 
 
+def hash_registro(registro: dict) -> str:
+    return hashlib.sha256(
+        json.dumps(registro, sort_keys=True, ensure_ascii=False).encode()
+    ).hexdigest()
+
+
+def verificar_hashes(dados: dict, meta: dict) -> list[str]:
+    """Os hashes do meta são detecção de adulteração de verdade, não enfeite."""
+    hashes = meta.get("hashes")
+    if not isinstance(hashes, dict) or not hashes:
+        return ["meta sem hashes dos registros"]
+    problemas = []
+    registros = {r["id"]: r for r in dados.get("registros", []) if isinstance(r, dict) and "id" in r}
+    for rid, esperado in hashes.items():
+        if rid not in registros:
+            problemas.append(f"hash de registro inexistente na base: {rid}")
+        elif hash_registro(registros[rid]) != esperado:
+            problemas.append(f"hash divergente (base adulterada ou meta desatualizado): {rid}")
+    for rid in registros:
+        if rid not in hashes:
+            problemas.append(f"registro sem hash no meta: {rid}")
+    return problemas
+
+
 class SnapshotStore:
     def __init__(self, data_dir: Path | None = None) -> None:
         self.data_dir = data_dir or _data_dir()
@@ -196,6 +234,7 @@ class SnapshotStore:
         with open(self.data_dir / "snapshot.meta.json", encoding="utf-8") as f:
             self.meta: dict = json.load(f)
         problemas = validar_snapshot(self.dados)
+        problemas.extend(verificar_hashes(self.dados, self.meta))
         if problemas:
             raise ValueError("base inválida: " + "; ".join(problemas))
         self.registros: list[dict] = self.dados["registros"]
@@ -232,19 +271,31 @@ class SnapshotStore:
         }
 
     def info(self) -> dict:
+        # Todo texto da base/meta passa por sanitize_text, como no resto da
+        # saída: base adulterada com linha-instrução não chega crua ao modelo.
+        def limpo(valor):
+            if isinstance(valor, str):
+                return sanitize_text(valor)
+            if isinstance(valor, list):
+                return [limpo(v) for v in valor]
+            if isinstance(valor, dict):
+                return {k: limpo(v) for k, v in valor.items()}
+            return valor
+
         return {
-            "versao": self.dados.get("versao"),
-            "gerado_em": self.dados.get("gerado_em"),
-            "formato": self.dados.get("formato"),
+            "versao": limpo(self.dados.get("versao")),
+            "gerado_em": limpo(self.dados.get("gerado_em")),
+            "formato": limpo(self.dados.get("formato")),
             "total_registros": len(self.registros),
             "confirmadas_na_pauta": len(self.confirmados),
-            "por_categoria": self.meta.get("por_categoria", {}),
-            "fontes": self.meta.get("fontes", []),
-            "diff": self.meta.get("diff", {}),
+            "por_categoria": limpo(self.meta.get("por_categoria", {})),
+            "fontes": limpo(self.meta.get("fontes", [])),
+            "diff": limpo(self.meta.get("diff", {})),
             "a_verificar_nao_e_fato": [
-                {"id": r["id"], "titulo": r["titulo"], "motivo": r["resumo"]} for r in self.a_verificar
+                {"id": limpo(r["id"]), "titulo": limpo(r["titulo"]), "motivo": limpo(r["resumo"])}
+                for r in self.a_verificar
             ],
-            "aviso": self.dados.get("aviso"),
+            "aviso": limpo(self.dados.get("aviso")),
         }
 
 

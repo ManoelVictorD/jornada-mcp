@@ -10,7 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
-from jornada_mcp.snapshot import validar_snapshot  # noqa: E402
+from jornada_mcp.snapshot import validar_snapshot, verificar_hashes  # noqa: E402
 
 
 def main() -> int:
@@ -24,7 +24,7 @@ def main() -> int:
     except (FileNotFoundError, json.JSONDecodeError) as e:
         print(f"ERRO: {e}")
         return 1
-    problemas = validar_snapshot(dados)
+    problemas = validar_snapshot(dados) + verificar_hashes(dados, meta)
     if meta.get("versao") != dados.get("versao"):
         problemas.append("versão divergente entre snapshot e meta")
     if meta.get("total_registros") != len(dados.get("registros", [])):

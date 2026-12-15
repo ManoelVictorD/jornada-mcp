@@ -40,7 +40,9 @@ def _validar(modelo, **kwargs):
     try:
         return modelo(**kwargs), None
     except ValidationError as e:
-        detalhes = "; ".join(f"{err['loc'][0]}: {err['msg']}" for err in e.errors())
+        detalhes = "; ".join(
+            f"{'.'.join(str(p) for p in err['loc']) or 'argumentos'}: {err['msg']}" for err in e.errors()
+        )
         return None, f"Argumentos inválidos: {detalhes}"
 
 
