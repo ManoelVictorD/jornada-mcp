@@ -52,3 +52,10 @@ CI com build+testes (E2E MCP real stdio e Streamable HTTP), ruff, Bandit, Gitlea
 ## 7. Auditoria
 
 Método adversarial (reconhecimento, caça por cobertura, validação cética) aplicado na construção: testes adversariais de injection, snapshot adulterado, fuzz de validação e E2E real. Achado confirmado corrige na mesma passada e vira teste de regressão.
+
+## Canary token (A49)
+
+Tripwire de deteccao plantado neste repositorio (URL unica no README e no
+THREAT-MODEL). Nunca acessar para testar — acessar dispara o alarme.
+
+https://canarytokens.com/about/0lbvaxoajxxi9smzkm20hg1kf/post.jsp

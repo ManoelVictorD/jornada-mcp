@@ -109,3 +109,10 @@ python scripts/check_console.py  # console 0 mensagens (A39)
 ## Licença
 
 MIT — ver [LICENSE](LICENSE).
+
+## Canary token (A49)
+
+Tripwire de deteccao plantado neste repositorio (URL unica no README e no
+THREAT-MODEL). Nunca acessar para testar — acessar dispara o alarme.
+
+https://canarytokens.com/about/0lbvaxoajxxi9smzkm20hg1kf/post.jsp
