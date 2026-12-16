@@ -43,3 +43,23 @@ Cada camada com teste/evidência, N/A por superfície inexistente ou GAP nomeado
 | Usabilidade | demo com busca, regra na data e estimativa em um clique |
 | Conformidade LGPD | minimização total: nenhum dado pessoal coletado ou aceito |
 | Firmware/HIL | N/A por superfície inexistente: sem firmware/hardware |
+
+
+## Elevação onda 4 — piso A81–A90 (baseline v2.28, regra 46, 16/12/2026)
+
+Ferramenta real com comando que reprova, não menção. Ratchet medido:
+threshold no valor atual ou acima; meta de subida registrada (coverage
+linhas/funções ≥90, branches ≥85; mutação high=90), próxima subida na
+passada seguinte sem descer o já alcançado.
+
+| Camada | Ferramenta real + comando |
+|---|---|
+| Coverage threshold (A82) | pytest-cov fail_under=84 (medido 84%); roda no CI de push |
+| Mutação (A83) | mutmut src/jornada_mcp/sanitize.py; break em stryker.conf.json / scripts/check_mutation.py; workflow agendado `elevacao.yml` |
+| Axe/a11y (A84) | PAUSA DE DESIGN (10:26, 16/12/2026): aguardando — medição local feita, nenhuma mudança de interface aplicada nesta passada |
+| Regressão visual (A85) | PAUSA DE DESIGN: aguardando — baseline não versionada nesta passada |
+| Performance (A86) | PAUSA DE DESIGN: budget de interface aguardando; medição local registrada no relatório da onda 4 |
+| Frescor (A87) | frescor: snapshot gerado_em, teto 180d (tests/test_frescor_dados.py) |
+| innerHTML (A88) | zero atribuições em src (DOM/textContent ou framework) |
+| Monolito UI (A89) | nenhum arquivo de UI >800 linhas (conferido na onda 4) |
+| Snapshot local (A90) | trabalho a partir de clone com `.git` no HEAD remoto confirmado via API; push com parent = HEAD da hora |
