@@ -48,3 +48,11 @@ input,select{padding:10px 12px;border:1px solid var(--borda);border-radius:10px;
 .fonte{font-size:13px;color:var(--muted)}
 .codigo{background:var(--ameixa-escura);color:#f3e8f5;border-radius:14px;padding:18px;overflow:auto}
 .rodape{text-align:center;color:var(--muted);padding:24px}
+
+/* Personalidade onda 2 (16/12/2026): relógio de ponto — quebra o esqueleto gêmeo dos MCPs. */
+
+body{background:#eef2f5} h1,h2{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:-.03em}
+.hero{border-left:10px solid #b45309;background-image:repeating-linear-gradient(90deg,transparent 0 59px,rgba(180,83,9,.14) 59px 60px)}
+.marca-selo{border-radius:50%;aspect-ratio:1;display:inline-grid;place-items:center}
+.hero-cartao,.cartao-ferramenta,.numeros>*{border-radius:6px}
+.botao{border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace}
