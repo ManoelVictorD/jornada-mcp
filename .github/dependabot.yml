@@ -27,3 +27,15 @@ updates:
       default-days: 7
     labels:
       - dependencies
+  - package-ecosystem: npm
+    directory: /tools-elevacao
+    schedule:
+      interval: weekly
+      day: monday
+      time: "07:00"
+      timezone: America/Sao_Paulo
+    open-pull-requests-limit: 10
+    cooldown:
+      default-days: 7
+    labels:
+      - dependencies
