@@ -36,7 +36,9 @@ function mostrar(itens, vazio) {
   const box = document.getElementById("resultado");
   box.replaceChildren();
   if (!itens.length) {
-    box.appendChild(el("p", vazio, "dica"));
+    const p = el("p", vazio, "dica");
+    p.dataset.estado = "vazio";
+    box.appendChild(p);
     return;
   }
   for (const r of itens) {
@@ -48,10 +50,11 @@ function mostrar(itens, vazio) {
     box.appendChild(card);
   }
 }
-function mostrarTexto(titulo, linhas) {
+function mostrarTexto(titulo, linhas, estado) {
   const box = document.getElementById("resultado");
   box.replaceChildren();
   const card = el("article", null, "item");
+  if (estado) { card.dataset.estado = estado; card.setAttribute("role", "alert"); }
   card.appendChild(el("h4", titulo));
   for (const linha of linhas) card.appendChild(el("p", linha));
   card.appendChild(el("p", "Fonte: pauta aprovada do lote 15/12/2026 · 2026-12-13 · estimativa a confirmar na fonte oficial", "fonte"));
@@ -63,7 +66,7 @@ function buscar() {
   const achados = confirmados().filter((r) =>
     norm(r.titulo + " " + r.resumo + " " + (r.temas || []).join(" ")).includes(termo)
   );
-  mostrar(achados.slice(0, 10), "Nada na pauta para esse termo na base atual.");
+  mostrar(achados.slice(0, 10), "Nenhuma regra encontrada para esse termo na base atual. Tente outro termo, como 42 horas ou folgas.");
 }
 function regraNaData() {
   const tema = TEMAS[document.getElementById("tema").value];
@@ -81,7 +84,7 @@ function estimativa() {
   const data = document.getElementById("data-semana").value;
   if (!data || Number.isNaN(horas) || Number.isNaN(folgas)) return;
   if (horas < 0 || horas > 168 || !Number.isInteger(folgas) || folgas < 0 || folgas > 7) {
-    mostrarTexto("Estimativa", ["Valores fora da faixa: horas semanais de 0 a 168 e folgas inteiras de 0 a 7."]);
+    mostrarTexto("Erro de entrada", ["Valores fora da faixa: horas semanais de 0 a 168 e folgas inteiras de 0 a 7. Corrija os campos e estime de novo."], "erro");
     return;
   }
   if (data < "2026-12-16") {
@@ -134,4 +137,4 @@ async function iniciar() {
   document.getElementById("busca").value = "42 horas";
   buscar();
 }
-iniciar().catch(() => mostrarTexto("Base indisponível", ["Não foi possível carregar a base da demonstração. Tente recarregar a página."]));
+iniciar().catch(() => mostrarTexto("Base indisponível", ["Não foi possível carregar a base da demonstração. Tente recarregar a página."], "erro"));

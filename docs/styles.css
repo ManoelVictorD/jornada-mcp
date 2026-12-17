@@ -1,5 +1,5 @@
 :root{
-  --ameixa:#4a1942; --ameixa-escura:#2b0f27; --coral:#e4572e; --coral-suave:#fff1e8;
+  --ameixa:#4a1942; --ameixa-escura:#2b0f27; --coral:#c2410c; --coral-suave:#fff1e8;
   --papel:#fff7ed; --texto:#2d1b2e; --muted:#6d5a6e; --borda:#e3c8dc; --lilas:#f3e8f5;
 }
 *{box-sizing:border-box}
@@ -56,3 +56,12 @@ body{background:#eef2f5} h1,h2{font-family:ui-monospace,Menlo,Consolas,monospace
 .marca-selo{border-radius:50%;aspect-ratio:1;display:inline-grid;place-items:center}
 .hero-cartao,.cartao-ferramenta,.numeros>*{border-radius:6px}
 .botao{border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace}
+
+/* Estado carregando (fechamento 17/12/2026, A95): skeleton de boot
+   visível até o script principal renderizar; removido na renderização.
+   Sem layout shift: altura mínima reservada, spinner com reduced-motion. */
+.estado-carregando{display:flex;flex-direction:column;gap:.8rem;align-items:flex-start;max-width:1120px;margin:2rem auto;padding:1.2rem;min-height:180px;font-weight:600}
+.estado-carregando-spinner{width:28px;height:28px;border-radius:50%;border:4px solid currentColor;border-top-color:transparent;opacity:.75;animation:estado-girar .9s linear infinite}
+.estado-carregando-barra{display:block;width:min(420px,80%);height:14px;border-radius:7px;background:currentColor;opacity:.18}
+@keyframes estado-girar{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.estado-carregando-spinner{animation:none}}

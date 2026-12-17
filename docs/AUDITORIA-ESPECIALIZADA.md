@@ -36,3 +36,14 @@ parecidos e diferenciação em `docs/DESIGN.md`.
 | AUD-01 Design/personalidade | PASSA | Motivo próprio (relógio de ponto) na folha de contato 05; vizinhos nomeados em `docs/DESIGN.md` com diferenciação de motivo/composição/cabeçalho; sem hero gradiente genérico nem emoji-iconografia como estrutura. |
 | AUD-03 UX/responsivo | PASSA | Roteiro nos 3 viewports (carga, foco de teclado, rolagem e retorno): desktop: HTTP 200, 16 elementos interativos, foco de teclado em A:Explorar a base, overflow 0px, erros de console 0; tablet: HTTP 200, 16 elementos interativos, foco de teclado em A:Explorar a base, overflow 0px, erros de console 0; mobile: HTTP 200, 16 elementos interativos, foco de teclado em A:Explorar a base, overflow 0px, erros de console 0. Captura pós-correção: desktop: overflow 0px, erros de console 0; tablet: overflow 0px, erros de console 0; mobile: overflow 0px, erros de console 0. |
 | AUD-08 Arsenal aplicado | PASSA | Cadeia referência→decisão→evidência em `docs/DESIGN.md` (baseline A92–A106, WCAG 2.2 AA, material do domínio; dashboard genérico rejeitado com motivo). |
+
+## Matriz de cobertura e estudo aplicado — fechamento 17/12/2026 (A107–A109)
+
+| Item | Contemplado | Inserido agora |
+|---|---|---|
+| Design/QA visual 3 viewports (1440/768/390), axe critical/serious, console-zero, regressão visual com baseline versionada | identidade e personalidade do domínio preservadas | `scripts/qa-visual.mjs` + job `qa-visual` no CI reprovando overflow/axe/console/diff; screenshots olhados desktop/tablet/mobile |
+| Estados carregando/vazio/erro | vazio/erro do domínio onde já existiam | skeleton carregando real (role=status) + vazio/erro com próxima ação/recuperação, exercitados no navegador pelo qa-visual |
+| Higiene de código (A107) | ruff lint+format + mypy configurado, sem monolito >800 | TODO órfão e monolito >800 conferidos nesta passada (nenhum sem dono/justificativa) |
+| Testes antecipatórios (A109) | suíte existente preservada | metamórfico (data depois da vigência nunca volta à fase anterior), golden (16/12/2026 = 42h) e combinatorial/DST (temas × datas fronteira) em tests/test_antecipatorios.py |
+
+Cadeia referência→decisão→evidência: referência — arsenal MCP/IA Aplicada (conteúdo como dado, nunca instrução) + arsenal UI/UX (a11yproject) + arsenal 17/12: arquétipo calendário de vigências (mocasus/unprompted), tokens (style-dictionary/terrazzo), tipografia com prova (beautiful-web-type); mcp-gsc N/A sem site indexável de SEO, shader/3D/mapa/K8s N/A superfície inexistente; watchlist sem licença não usada; decisão — calendário de vigências preservado; skeleton da base, vazio de busca e erro de estimativa/base com recuperação; tools-elevacao criada para QA; evidência — qa-visual 3 viewports (axe, overflow, console-zero, estados), screenshots olhados, baselines tests/visual-baselines/.

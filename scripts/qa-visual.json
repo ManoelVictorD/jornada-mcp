@@ -1,0 +1,47 @@
+{
+  "dir": "docs",
+  "base": "/",
+  "toolsDir": "tools-elevacao",
+  "entry": "index.html",
+  "baselineDir": "tests/visual-baselines",
+  "maxDiffRatio": 0.045,
+  "settleMs": 1000,
+  "esperarTexto": "Explorar a base",
+  "estados": {
+    "bloquear": [
+      "app\\.js"
+    ],
+    "vazio": {
+      "acoes": [
+        {
+          "preencher": [
+            "#busca",
+            "termo-inexistente-xyz"
+          ]
+        },
+        {
+          "clicar": "#btn-busca"
+        }
+      ],
+      "esperarTexto": "Nenhuma regra encontrada"
+    },
+    "erro": {
+      "acoes": [
+        {
+          "clicar": "#aba-estimativa"
+        },
+        {
+          "preencher": [
+            "#horas",
+            "200"
+          ]
+        },
+        {
+          "clicar": "#btn-estimativa"
+        }
+      ],
+      "esperarTexto": "Erro de entrada"
+    }
+  },
+  "nota": "fechamento 17/12/2026: baselines 1440/768/390 conferidas visualmente; teto diff 4,5% cross-env; axe critical/serious e console-zero reprovam"
+}

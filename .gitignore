@@ -26,3 +26,4 @@ coverage/
 reports/
 mutants/
 .stryker-tmp/
+qa-visual-actual/

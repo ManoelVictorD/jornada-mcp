@@ -1,0 +1,11 @@
+{
+  "name": "jornada-mcp-tools-elevacao",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Ferramentas de QA visual (axe, screenshot, console-zero) — fechamento 17/12/2026",
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "playwright-core": "1.65.2",
+    "pngjs": "7.0.0"
+  }
+}
