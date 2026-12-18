@@ -72,3 +72,5 @@ show_missing = true
 source_paths = ["src"]
 also_copy = ["data", "docs"]
 pytest_add_cli_args_test_selection = ["tests/test_adversarial.py"]
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["E402"]
