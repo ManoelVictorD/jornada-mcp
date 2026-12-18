@@ -116,3 +116,11 @@ Tripwire de deteccao plantado neste repositorio (URL unica no README e no
 THREAT-MODEL). Nunca acessar para testar — acessar dispara o alarme.
 
 https://canarytokens.com/about/0lbvaxoajxxi9smzkm20hg1kf/post.jsp
+
+## Como usar
+
+```bash
+python3 -m pip install -r requirements.txt  # quando houver
+```
+
+Testes: rode a suíte do repositório antes de qualquer mudança (comando no `package.json`/CI). Contribuição: veja `CONTRIBUTING.md`.
