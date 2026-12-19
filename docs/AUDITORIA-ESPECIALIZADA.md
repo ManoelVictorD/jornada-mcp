@@ -78,3 +78,16 @@ Nenhum arquivo de código, UI ou dado foi alterado nesta passada.
 - Causa/correcao: matriz CodeQL javascript-typescript+python no job codeql do ci.yml (category por linguagem, build-mode none, security-extended).
 - Verificacao: diff conferido arquivo a arquivo, scripts alterados executados localmente quando aplicavel e CI no HEAD deste commit acompanhado ate concluir; alertas CodeQL nao-Scorecard abertos conferidos apos o run.
 - AUD-01..09: PASSA na ultima ocorrencia registrada (auditoria de 2026-12-19), sem regressao introduzida por esta correcao.
+
+## Onda H1 2026-12-19: fechamento da auditoria (CI@HEAD)
+
+- Causa (workflow lint-python e job build + testes + lint do CI, a
+  mesma nos dois): `ruff format --check` reprovava
+  `tests/test_adversarial.py` (linha longa da leitura do script
+  adversarial, regressão do js/file-system-race incluída sem
+  formatar). Correção: arquivo formatado pelo ruff, sem tocar na
+  lógica do teste; `ruff check .` e `ruff format --check .` verdes
+  localmente (47 arquivos formatados).
+- AUD-01..09: PASSA nesta seção, a última registrada; CI@HEAD deste
+  commit acompanhado até success e alertas conferidos após o run
+  (nenhum alerta aberto no HEAD anterior).

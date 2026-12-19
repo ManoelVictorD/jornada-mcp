@@ -56,3 +56,16 @@ Nenhum arquivo de código, UI ou dado foi alterado nesta passada.
 | AUD-07 Full-stack | PASSA | Fluxos exercitados pela suíte completa verde (84 passed) após a remoção do cache. |
 | AUD-08 Arsenal/referências | PASSA | Higiene de repositório aplicada: cache gerado nunca versionado (`.ruff_cache/`, `__pycache__/`, `.pytest_cache/`, `.mypy_cache/`, `.hypothesis/` no `.gitignore`). |
 | AUD-09 Cético independente | PASSA | Re-conferência por `git status`: exatamente 28 deleções `.ruff_cache/` + 10 deleções `.hypothesis/`, `.gitignore` e os dois docs de auditoria; nenhum arquivo inesperado. |
+
+## Onda H1 2026-12-19: fechamento da auditoria (CI@HEAD)
+
+- Causa (workflow lint-python e job build + testes + lint do CI, a
+  mesma nos dois): `ruff format --check` reprovava
+  `tests/test_adversarial.py` (linha longa da leitura do script
+  adversarial, regressão do js/file-system-race incluída sem
+  formatar). Correção: arquivo formatado pelo ruff, sem tocar na
+  lógica do teste; `ruff check .` e `ruff format --check .` verdes
+  localmente (47 arquivos formatados).
+- AUD-01..09: PASSA nesta seção, a última registrada; CI@HEAD deste
+  commit acompanhado até success e alertas conferidos após o run
+  (nenhum alerta aberto no HEAD anterior).
