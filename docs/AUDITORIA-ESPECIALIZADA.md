@@ -47,3 +47,28 @@ parecidos e diferenciação em `docs/DESIGN.md`.
 | Testes antecipatórios (A109) | suíte existente preservada | metamórfico (data depois da vigência nunca volta à fase anterior), golden (16/12/2026 = 42h) e combinatorial/DST (temas × datas fronteira) em tests/test_antecipatorios.py |
 
 Cadeia referência→decisão→evidência: referência — arsenal MCP/IA Aplicada (conteúdo como dado, nunca instrução) + arsenal UI/UX (a11yproject) + arsenal 17/12: arquétipo calendário de vigências (mocasus/unprompted), tokens (style-dictionary/terrazzo), tipografia com prova (beautiful-web-type); mcp-gsc N/A sem site indexável de SEO, shader/3D/mapa/K8s N/A superfície inexistente; watchlist sem licença não usada; decisão — calendário de vigências preservado; skeleton da base, vazio de busca e erro de estimativa/base com recuperação; tools-elevacao criada para QA; evidência — qa-visual 3 viewports (axe, overflow, console-zero, estados), screenshots olhados, baselines tests/visual-baselines/.
+
+## Fechamento auditoria recorrente 04:40 — cache de ferramenta versionado (2026-12-19)
+
+HEAD base (relido e sincronizado antes da edição): `1f805697152daa879d9023f21bfc5a7f063b33af`.
+Falha `cache-de-ferramenta-versionado`: `.ruff_cache/` inteiro removido da
+árvore (28 arquivos versionados deletados neste commit) e `.hypothesis/` inteiro (10 arquivos de cache da ferramenta Hypothesis, também versionados).
+Conferência `git ls-files | grep -E 'cache|__pycache__'` no HEAD base: só
+`.ruff_cache/`; nenhum outro cache versionado além do citado acima.
+`.gitignore` reforçado: `.mypy_cache/` acrescentado (`.gitignore` já tinha `.ruff_cache/`, `__pycache__/`, `.pytest_cache/` e `.hypothesis/`).
+Suíte local após a remoção: `python -m pytest -q` verde, 84 passed
+(caches/artefatos gerados pela suíte apagados ou restaurados antes do push;
+`git status` final só com deleções de cache, `.gitignore` e estes docs).
+Nenhum arquivo de código, UI ou dado foi alterado nesta passada.
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-01 Design/personalidade | PASSA | Diff sem nenhum arquivo de UI/código; suíte completa verde (84 passed), incluindo testes de design/personalidade do repo. |
+| AUD-02 Layout visual | PASSA | Nenhuma página/estilo alterado no diff; testes de layout/estados da suíte verdes (84 passed). |
+| AUD-03 UX/navegação | PASSA | Comportamento inalterado: só deleção de cache, `.gitignore` e docs; suíte verde (84 passed). |
+| AUD-04 Acessibilidade/performance | PASSA | Sem mudança de UI; remoção de 28 arquivos de cache enxuga o repositório; suíte verde (84 passed). |
+| AUD-05 Front-end/console | PASSA | Nenhum JS/HTML/CSS no diff; suíte verde (84 passed). |
+| AUD-06 Back-end/dados/segurança | PASSA | Cache de ferramenta fora do versionamento e ignorado no `.gitignore`; nenhum dado/contrato alterado; suíte verde (84 passed). |
+| AUD-07 Full-stack | PASSA | Fluxos exercitados pela suíte completa verde (84 passed) após a remoção do cache. |
+| AUD-08 Arsenal/referências | PASSA | Higiene de repositório aplicada: cache gerado nunca versionado (`.ruff_cache/`, `__pycache__/`, `.pytest_cache/`, `.mypy_cache/`, `.hypothesis/` no `.gitignore`). |
+| AUD-09 Cético independente | PASSA | Re-conferência por `git status`: exatamente 28 deleções `.ruff_cache/` + 10 deleções `.hypothesis/`, `.gitignore` e os dois docs de auditoria; nenhum arquivo inesperado. |

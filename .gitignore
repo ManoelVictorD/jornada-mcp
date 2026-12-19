@@ -27,3 +27,6 @@ reports/
 mutants/
 .stryker-tmp/
 qa-visual-actual/
+
+# Caches de ferramenta (nunca versionar)
+.mypy_cache/
