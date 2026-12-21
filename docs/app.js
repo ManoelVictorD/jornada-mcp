@@ -112,7 +112,8 @@ function ativarAba(nome) {
 }
 async function iniciar() {
   const grade = document.getElementById("grade-ferramentas");
-  for (const [nome, desc] of FERRAMENTAS) {
+  // Grade pre-renderizada no HTML (CLS AUD-04): so monta se vier vazia.
+  for (const [nome, desc] of grade.children.length ? [] : FERRAMENTAS) {
     const card = el("div", null, "cartao-tool");
     card.appendChild(el("code", nome));
     card.appendChild(el("p", desc));

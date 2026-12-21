@@ -39,10 +39,10 @@
       <h2>Seu agente responde pela data do fato — não pela regra velha.</h2>
       <p class="hero-desc">As regras mudam <strong>em sequência</strong>: <strong>42 horas e 2 folgas em 16/12/2026</strong>, férias coletivas e eSocial em dezembro, <strong>licença-paternidade de 10 dias em 01/01/2027</strong>. O jornada-mcp separa antes e depois de cada vigência, com fonte, data e aviso de estimativa em cada resposta.</p>
       <dl class="numeros">
-        <div><dt>itens na pauta</dt><dd id="num-confirmados">—</dd></div>
-        <div><dt>versão da base</dt><dd id="num-versao">—</dd></div>
+        <div><dt>itens na pauta</dt><dd id="num-confirmados">13</dd></div>
+        <div><dt>versão da base</dt><dd id="num-versao">2026.12.15</dd></div>
         <div><dt>virada da jornada</dt><dd>16/12/2026</dd></div>
-        <div><dt>dias até a virada</dt><dd id="num-dias">—</dd></div>
+        <div><dt>dias até a virada</dt><dd id="num-dias">vigente</dd></div>
       </dl>
     </div>
     <div class="hero-cartao">
@@ -59,7 +59,7 @@
   <section class="secao" id="ferramentas">
     <h2>Ferramentas MCP</h2>
     <p class="secao-desc">Oito tools, todas com validação de entrada, rate limit, teto de resposta e saída marcada como dado — conteúdo é dado, nunca instrução.</p>
-    <div class="grade-ferramentas" id="grade-ferramentas"></div>
+    <div class="grade-ferramentas" id="grade-ferramentas"><div class="cartao-tool"><code>jornada_buscar_regra</code><p>Busca regra na base, com fonte, data e vigência por item.</p></div><div class="cartao-tool"><code>jornada_regra_na_data</code><p>Qual regra vale numa data: antes e depois da vigência separados.</p></div><div class="cartao-tool"><code>jornada_prazos</code><p>Calendário de marcos de dez/2026 a jan/2027, com contagem de dias.</p></div><div class="cartao-tool"><code>jornada_calendario</code><p>Marcos dentro de um período de até 366 dias.</p></div><div class="cartao-tool"><code>jornada_comparar_vigencia</code><p>Antes e depois de um tema, lado a lado.</p></div><div class="cartao-tool"><code>jornada_checklist</code><p>Checklist por perfil: trabalhador, PME, RH/DP.</p></div><div class="cartao-tool"><code>jornada_estimativa_semana</code><p>Estimativa aritmética da semana contra 42h e 2 folgas.</p></div><div class="cartao-tool"><code>jornada_base_info</code><p>Versão, fontes, diff e itens a_verificar (rotulados, não são fato).</p></div></div>
   </section>
 
   <section class="secao" id="explorador">
@@ -126,7 +126,7 @@
   </section>
 </main>
 <footer class="rodape">
-  <p>jornada-mcp · base <span id="rodape-versao">—</span> · fonte e data em cada item · MIT</p>
+  <p>jornada-mcp · base <span id="rodape-versao">2026.12.15</span> · fonte e data em cada item · MIT</p>
 </footer>
 <script src="app.js"></script>
 </body>

@@ -91,3 +91,31 @@ Nenhum arquivo de código, UI ou dado foi alterado nesta passada.
 - AUD-01..09: PASSA nesta seção, a última registrada; CI@HEAD deste
   commit acompanhado até success e alertas conferidos após o run
   (nenhum alerta aberto no HEAD anterior).
+
+## Auditoria especializada 2026-12-21 — CLS (AUD-04, Frente F)
+
+HEAD base relido ao vivo e snapshot sincronizado:
+`46bc598fdcaca8a56ddba3818ba69aa2ce1e0d2f`. CLS local (layout-shift,
+1440/768/390): antes 0,032/0,180/0,000; depois 0,000/0,000/0,000.
+Causas: grade de ferramentas vazia no HTML (8 cartões entravam após
+a primeira pintura) e números do hero com travessão, cuja troca por
+"2026.12.15" alargava a coluna do hero no tablet. Correção de raiz:
+grade e números pré-renderizados no HTML (app.js só monta a grade se
+vier vazia, sem duplicar) + reserva de altura do resultado apenas
+enquanto o skeleton está presente, sem esconder conteúdo, identidade
+relógio de ponto intacta. Regressão:
+`tests/test_regressao_cls_grade_sem_prerender.py`. Suíte local
+90 passed, 1 skipped. Overflow 0, console limpo nos 3 viewports;
+screenshot tablet olhado.
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-01 Design/personalidade | PASSA | Pré-render do mesmo conteúdo; identidade intacta no screenshot. |
+| AUD-02 Layout visual | PASSA | Screenshot 768 olhado; overflow 0 nos 3 viewports, sem sobreposição/corte. |
+| AUD-03 UX/responsivo | PASSA | CLS re-medido 1440/768/390 = 0; abas/explorador inalterados. |
+| AUD-04 Acessibilidade/performance | PASSA | CLS 0,032/0,180/0,000 → 0,000/0,000/0,000. |
+| AUD-05 Front-end/console | PASSA | Console limpo nos 3 viewports; guarda anti-duplicação da grade. |
+| AUD-06 Back-end/dados/segurança | PASSA | Base/contratos inalterados; suíte 90 passed. |
+| AUD-07 Full-stack | PASSA | Explorador sobre snapshot renderizado na medição local; suíte verde. |
+| AUD-08 Arsenal/referências | PASSA | Estado inicial pré-renderizado (web.dev CLS) no bloco que deslocava, com regressão. |
+| AUD-09 Cético independente | PASSA | Re-medição pós-correção: CLS 0 nos 3 viewports, overflow 0, console 0. |
