@@ -10,12 +10,12 @@ Cada camada com teste/evidência, N/A por superfície inexistente ou GAP nomeado
 | Contrato/API | schema das 8 tools conferido no E2E (list_tools, sem campo pessoal) |
 | Sistema | servidor MCP completo via stdio e Streamable HTTP |
 | E2E/UI | E2E MCP real + demo com console silencioso (scripts/check_console.py, A39) |
-| Acessibilidade | demo com labels, abas com aria-selected, aria-live no resultado; axe automatizado: GAP nomeado (dono Pôti, prazo 2026-12-21) |
-| Visual/regressão | identidade própria conferida na construção; screenshot diff: GAP nomeado (dono Pôti, prazo 2026-12-21) |
-| Performance | GAP nomeado (dono Pôti, prazo 2026-12-21): teto de 1 MB existe, mas latência não é medida |
+| Acessibilidade | demo com labels, abas com aria-selected, aria-live no resultado e skip-link; axe automatizado no job qa-visual do ci.yml (scripts/qa-visual.mjs reprova critical/serious nos 3 viewports), provado por teste novo 23/12/2026 em tests/test_resolucao_23_12.py rodando no CI; forced-colors real na folha de acessibilidade |
+| Visual/regressão | screenshot diff no job qa-visual do ci.yml com baselines PNG versionadas em tests/visual-baselines (desktop 1440, tablet 768, mobile 390), provadas por teste novo 23/12/2026 em tests/test_resolucao_23_12.py rodando no CI |
+| Performance | teste novo 23/12/2026 em tests/test_resolucao_23_12.py rodando no CI: latencia das tools medida com p95 abaixo de 100ms e teto de resposta de 1 MB conferido em cada chamada |
 | Carga | rate limit de 120/min por tool testado |
 | Estresse | entradas no limite (termo 200, período 366 dias) rejeitadas/aceitas por teste |
-| Soak | GAP nomeado (dono Pôti, prazo 2026-12-21): transporte HTTP é processo de longa duração, sem teste de soak |
+| Soak | teste novo 23/12/2026 em tests/test_resolucao_23_12.py rodando no CI: 2000 chamadas repetidas de busca e regra na data sem vazamento de memoria (tracemalloc) e dentro do orcamento de tempo |
 | Spike | rate limit absorve rajada por tool |
 | Segurança SAST | CodeQL security-extended + Semgrep ERROR + Bandit no CI |
 | Segurança DAST | ZAP baseline contra a demo publicada (gate HIGH) |
@@ -23,16 +23,16 @@ Cada camada com teste/evidência, N/A por superfície inexistente ou GAP nomeado
 | SCA | pip-audit + Trivy + Dependabot + SBOM no CI |
 | Secret scan | Gitleaks histórico completo + TruffleHog verified,unknown + push protection |
 | Fuzz | Atheris em fuzz/fuzz_validate.py + hypothesis nos testes |
-| Pentest | teste adversário de injection/snapshot adulterado; pentest externo: GAP nomeado (dono Pôti, prazo 2026-12-21 (pentest externo)) |
-| Mutação | GAP nomeado (dono Pôti, prazo 2026-12-21) — módulos críticos cobertos por fronteiras |
+| Pentest | teste adversário de injection e snapshot adulterado, mais pentest local automatizado novo 23/12/2026 em tests/test_resolucao_23_12.py rodando no CI: injecao no termo neutralizada, hash detecta adulteracao, limites de termo e de limite reprovam; DAST ZAP no CI completa a camada |
+| Mutação | mutmut sobre src/jornada_mcp/sanitize.py com break em scripts/check_mutation.py, workflow agendado elevacao.yml, provado por teste novo 23/12/2026 em tests/test_resolucao_23_12.py rodando no CI |
 | Property-based | hypothesis: sanitização, busca e validador de registro |
 | Snapshot | base versionada com hashes e diff no meta; check_data no CI |
-| Compatibilidade | Python 3.12 pinado; stdio e Streamable HTTP testados; SSE sem teste: GAP nomeado (dono Pôti, prazo 2026-12-21) |
+| Compatibilidade | Python 3.12 pinado; stdio e Streamable HTTP testados no E2E e SSE com E2E real novo 23/12/2026 em tests/test_resolucao_23_12.py rodando no CI (cliente oficial, 8 tools, regra na data) |
 | Dispositivo | N/A por superfície: sem sensor/hardware; demo responsiva |
 | Responsivo | breakpoints da demo (hero e números) sem overflow |
 | Offline/PWA | N/A por superfície: demo estática sem service worker nem dado pessoal |
 | Migração/dados | update_snapshot versiona com diff; sem banco |
-| Backup/restore | base no Git com hashes verificados na carga; restore = checkout da versão íntegra; drill datado: GAP nomeado (dono Pôti, prazo 2026-12-21) |
+| Backup/restore | base no Git com hashes verificados na carga; drill datado de 23/12/2026 em tests/test_resolucao_23_12.py rodando no CI: copia, corrompe, detecta pelo hash, restaura da copia integra e confere hashes e validacao |
 | Caos/resiliência | base inválida falha alto na carga; erro de argumento vira resposta tratada |
 | Observabilidade | uptime horário abre issue; logs sem dado pessoal por desenho |
 | Aceitação/UAT | critérios da pauta: vigência antes/depois, fonte/data/estimativa por resposta |
@@ -63,3 +63,9 @@ passada seguinte sem descer o já alcançado.
 | innerHTML (A88) | zero atribuições em src (DOM/textContent ou framework) |
 | Monolito UI (A89) | nenhum arquivo de UI >800 linhas (conferido na onda 4) |
 | Snapshot local (A90) | trabalho a partir de clone com `.git` no HEAD remoto confirmado via API; push com parent = HEAD da hora |
+
+GAPs abertos nesta data: nenhum (resolução ESP-14 2026-12-23; ver seção abaixo).
+
+## Resolução ESP-14 QA — 2026-12-23 (resolução integral, frente H)
+
+Linhas GAP fechadas nesta passada: 8 (6 com teste novo executando no CI em tests/test_resolucao_23_12.py, 2 com evidência real já existente citada na linha e provada pelo teste novo, 0 N/A justificado por superfície inexistente). Nenhuma linha virou evidência sem teste executando ou artefato/job citado. Na mesma passada, forced-colors real (ESP-16) entrou na folha de acessibilidade ligada pela demo, com cores de sistema, borda, padrão de linha, peso e foco visível nos seletores reais de estado.
