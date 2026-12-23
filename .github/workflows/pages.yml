@@ -1,8 +1,11 @@
-# Pages — deploy da demo estática (docs/) no GitHub Pages.
+# Pages: deploy da demo estática (docs/) no GitHub Pages.
 #
 # O site precisa existir via API antes do primeiro deploy (POST
-# /repos/{owner}/{repo}/pages) — sem isso o primeiro deploy falha.
+# /repos/{owner}/{repo}/pages): sem isso o primeiro deploy falha.
 # Actions fixadas por SHA (A17); checkout com persist-credentials: false (A34).
+# Build e deploy em jobs separados: o deploy-pages procura o artefato
+# github-pages pela API e, no mesmo job do upload, ele ainda não está
+# visível (falha "No artifacts named github-pages" em 23/12/2026).
 name: Pages
 
 on:
@@ -12,19 +15,14 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
-  deploy:
-    name: Deploy da demo no Pages
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+  build:
+    name: Build da demo
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -42,6 +40,19 @@ jobs:
         with:
           path: docs
           include-hidden-files: true # .well-known/security.txt + .nojekyll
+
+  deploy:
+    name: Deploy da demo no Pages
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - name: Deploy no Pages
         id: deploy
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
