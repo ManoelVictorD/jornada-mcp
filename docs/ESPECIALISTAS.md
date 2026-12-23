@@ -69,3 +69,7 @@ Nenhum arquivo de código, UI ou dado foi alterado nesta passada.
 - AUD-01..09: PASSA nesta seção, a última registrada; CI@HEAD deste
   commit acompanhado até success e alertas conferidos após o run
   (nenhum alerta aberto no HEAD anterior).
+
+## Veredito ESP-20 em 2026-12-23 (frente RUNBOOK-B)
+
+ESP-20 PASSA em 2026-12-23: runbook generico substituido por roteiro especifico do jornada-mcp, com sintomas de vigencia errada e estimativa sem aviso, comandos reais check_data.py, update_snapshot.py e sync_demo_data.py, teste nas tres datas da virada e limiar de 1% do docs/SLO.md. Evidencia: docs/RUNBOOK.md neste commit e CI do HEAD.
