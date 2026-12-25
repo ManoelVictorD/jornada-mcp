@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>jornada-mcp — Regras trabalhistas que mudam em sequência, para agentes de IA</title>
-<meta name="description" content="Servidor MCP das regras trabalhistas que mudam em sequência: 42 horas e 2 folgas em 16/12/2026, licença-paternidade de 10 dias em 01/01/2027, férias coletivas e eSocial em dezembro — cada resposta com fonte, data, vigência antes/depois e aviso de estimativa.">
+<title>jornada-mcp: Regras trabalhistas que mudam em sequência, para agentes de IA</title>
+<meta name="description" content="Servidor MCP das regras trabalhistas que mudam em sequência: 42 horas e 2 folgas em 16/12/2026, licença-paternidade de 10 dias em 01/01/2027, férias coletivas e eSocial em dezembro: cada resposta com fonte, data, vigência antes/depois e aviso de estimativa.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234a1942'/%3E%3Ctext x='16' y='22' font-size='13' font-weight='800' text-anchor='middle' fill='%23fff7ed' font-family='Arial'%3E42h%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 <script src="frame-buster.js"></script>
-<meta property="og:title" content="jornada-mcp — Regras trabalhistas que mudam em sequência, para agentes de IA">
-<meta property="og:description" content="jornada-mcp — Regras trabalhistas que mudam em sequência, para agentes de IA">
+<meta property="og:title" content="jornada-mcp: Regras trabalhistas que mudam em sequência, para agentes de IA">
+<meta property="og:description" content="jornada-mcp: Regras trabalhistas que mudam em sequência, para agentes de IA">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="elevacao-a11y.css">
@@ -36,7 +36,7 @@
   <section class="hero">
     <div class="hero-texto">
       <p class="kicker">Servidor MCP · Python · regras trabalhistas em mudança</p>
-      <h2>Seu agente responde pela data do fato — não pela regra velha.</h2>
+      <h2>Seu agente responde pela data do fato: não pela regra velha.</h2>
       <p class="hero-desc">As regras mudam <strong>em sequência</strong>: <strong>42 horas e 2 folgas em 16/12/2026</strong>, férias coletivas e eSocial em dezembro, <strong>licença-paternidade de 10 dias em 01/01/2027</strong>. O jornada-mcp separa antes e depois de cada vigência, com fonte, data e aviso de estimativa em cada resposta.</p>
       <dl class="numeros">
         <div><dt>itens na pauta</dt><dd id="num-confirmados">13</dd></div>
@@ -52,13 +52,13 @@
         <li><strong>16/12/2026.</strong> Passam a valer 42 horas semanais e 2 folgas.</li>
         <li><strong>01/01/2027.</strong> Licença-paternidade passa a 10 dias.</li>
       </ul>
-      <p class="hero-aviso">Estimativa a partir da pauta aprovada — confirme na fonte oficial antes de decidir. Nenhum dado pessoal é coletado.</p>
+      <p class="hero-aviso">Estimativa a partir da pauta aprovada, confirme na fonte oficial antes de decidir. Nenhum dado pessoal é coletado.</p>
     </div>
   </section>
 
   <section class="secao" id="ferramentas">
     <h2>Ferramentas MCP</h2>
-    <p class="secao-desc">Oito tools, todas com validação de entrada, rate limit, teto de resposta e saída marcada como dado — conteúdo é dado, nunca instrução.</p>
+    <p class="secao-desc">Oito tools, todas com validação de entrada, rate limit, teto de resposta e saída marcada como dado, conteúdo é dado, nunca instrução.</p>
     <div class="grade-ferramentas" id="grade-ferramentas"><div class="cartao-tool"><code>jornada_buscar_regra</code><p>Busca regra na base, com fonte, data e vigência por item.</p></div><div class="cartao-tool"><code>jornada_regra_na_data</code><p>Qual regra vale numa data: antes e depois da vigência separados.</p></div><div class="cartao-tool"><code>jornada_prazos</code><p>Calendário de marcos de dez/2026 a jan/2027, com contagem de dias.</p></div><div class="cartao-tool"><code>jornada_calendario</code><p>Marcos dentro de um período de até 366 dias.</p></div><div class="cartao-tool"><code>jornada_comparar_vigencia</code><p>Antes e depois de um tema, lado a lado.</p></div><div class="cartao-tool"><code>jornada_checklist</code><p>Checklist por perfil: trabalhador, PME, RH/DP.</p></div><div class="cartao-tool"><code>jornada_estimativa_semana</code><p>Estimativa aritmética da semana contra 42h e 2 folgas.</p></div><div class="cartao-tool"><code>jornada_base_info</code><p>Versão, fontes, diff e itens a_verificar (rotulados, não são fato).</p></div></div>
   </section>
 
@@ -92,7 +92,7 @@
         <input id="data-fato" type="date" value="2026-12-16">
         <button class="botao botao-ameixa" id="btn-data" type="button">Consultar</button>
       </div>
-      <p class="dica">Equivale à tool <code>jornada_regra_na_data</code> — antes e depois separados.</p>
+      <p class="dica">Equivale à tool <code>jornada_regra_na_data</code>, antes e depois separados.</p>
     </div>
     <div class="painel oculto" id="painel-estimativa">
       <label for="horas">Horas e folgas previstas na semana</label>
@@ -102,7 +102,7 @@
         <input id="data-semana" type="date" value="2026-12-21">
         <button class="botao botao-ameixa" id="btn-estimativa" type="button">Estimar</button>
       </div>
-      <p class="dica">Equivale à tool <code>jornada_estimativa_semana</code> — aritmética contra 42h/2 folgas, sem afirmar direito.</p>
+      <p class="dica">Equivale à tool <code>jornada_estimativa_semana</code>, aritmética contra 42h/2 folgas, sem afirmar direito.</p>
     </div>
     <div class="painel oculto" id="painel-prazos">
       <p class="dica">Equivale à tool <code>jornada_prazos</code>.</p>

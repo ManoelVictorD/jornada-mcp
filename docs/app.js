@@ -45,7 +45,7 @@ function mostrar(itens, vazio) {
     const card = el("article", null, "item");
     card.appendChild(el("h4", r.titulo));
     card.appendChild(el("p", r.resumo));
-    if (r.vigencia_inicio) card.appendChild(el("p", "Vigência a partir de " + r.vigencia_inicio + " · antes: " + (r.antes || "—") + " · depois: " + (r.depois || "—"), "fonte"));
+    if (r.vigencia_inicio) card.appendChild(el("p", "Vigência a partir de " + r.vigencia_inicio + " · antes: " + (r.antes || "-") + " · depois: " + (r.depois || "-"), "fonte"));
     card.appendChild(el("p", "Fonte: " + r.fonte_nome + " · " + r.fonte_data + " · base " + r.versao + " · estimativa a confirmar na fonte oficial", "fonte"));
     box.appendChild(card);
   }
@@ -96,7 +96,7 @@ function estimativa() {
   mostrarTexto("Estimativa da semana de " + data, [
     "Horas informadas: " + horas + " · referência 42h · excedente estimado: " + excedente + "h.",
     "Folgas informadas: " + folgas + " · referência 2 · déficit estimado: " + deficit + ".",
-    "Aritmética simples para revisar a escala — não afirma hora extra nem direito.",
+    "Aritmética simples para revisar a escala, não afirma hora extra nem direito.",
   ]);
 }
 function prazos() {
