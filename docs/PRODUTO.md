@@ -17,3 +17,91 @@ ponta a ponta por um usuário novo seguindo o "Como usar".
   (ver PRIVACY.md quando aplicável).
 - Acessível por teclado, com foco visível e movimento reduzido.
 - Regressão coberta por teste automatizado no CI.
+
+## ESP-01 Produto: feature toggles com ciclo de vida (2026-12-25)
+
+Nenhum toggle de experimento ativo hoje, sem hipótese de experimento ligada e sem métrica de guarda coletada. Todo toggle novo nasce registrado com tipo (release, experimento, operação com kill switch ou permissão), dono, prazo de remoção e teste nos dois estados antes de ligar. Experimento só liga com hipótese e métrica de guarda escritas antes. Fonte: Hodgson e Fowler, Feature Toggles, martinfowler.com.
+
+Toggle candidato nomeado: virada nova de regra na base, tipo release, dono mantenedor, remoção após a vigência entrar como padrão datado, teste nos dois estados (antes e depois da data). Kill switch de operação: voltar o item para a verificar se a confirmação cair.
+
+## ESP-01 Produto: árvore de oportunidade e solução (OST)
+
+North Star (definição registrada, sem telemetria afirmada): respostas de regra trabalhista na data do fato, com fonte, data e aviso de estimativa, definição registrada sem telemetria coletada hoje e medição apenas local quando houver.
+
+Oportunidades a partir da dor real:
+- regras trabalhistas mudam em sequência e o agente responde com a regra velha
+- data do fato não é separada da data da pergunta, e antes e depois da vigência se misturam
+- item sem confirmação vira fato na resposta do agente
+- trabalhador e PME recebem conselho sem fonte nem aviso de estimativa
+
+Soluções comparadas:
+
+| Solução | Decisão | Motivo |
+|---|---|---|
+| servidor MCP com base versionada, vigência antes e depois e fonte, data e aviso em cada resposta | adotada | separa a data do fato e mantém item sem confirmação fora das respostas como fato |
+| documento solto de regras para o agente ler | descartada | sem vigência estruturada, a regra velha continua respondendo |
+| busca na web em tempo real a cada pergunta | descartada por enquanto | sem fonte estável, prometeria atualidade que não confirma |
+| campo livre de dado pessoal para personalizar a resposta | descartada | nenhuma ferramenta aceita CPF, nome, empresa ou matrícula, por desenho |
+
+Hipótese: responder pela data do fato, com antes e depois lado a lado, impede o agente de aplicar a regra nova a fato antigo. Teste de suposição: pergunta com data anterior a 16/12/2026 recebe a regra anterior rotulada; limiar hipotético de nenhuma resposta trocando a vigência nos casos da suíte. Sem amostra de uso coletada.
+
+## ESP-01 Produto: Kano (hipótese, sem amostra)
+
+Classificação hipotética de produto, sem questionário aplicado, sem par funcional e disfuncional coletado e sem coeficiente inventado. Regra de decisão: funcionalidade da classe obrigatória incompleta reprova o lançamento; item das classes indiferente e reversa só permanece ou é recusado com a justificativa registrada na tabela. Fonte: Kano, Seraku, Takahashi e Tsuji, Attractive Quality and Must-Be Quality, 1984.
+
+| Funcionalidade | Classe Kano | Justificativa |
+|---|---|---|
+| regra na data separando antes e depois da vigência | obrigatória | é o erro que o servidor existe para impedir |
+| item a verificar fora das respostas como fato | obrigatória | sem confirmação, não é fato |
+| fonte, data e aviso de estimativa em cada resposta | desempenho | resposta rastreável gera decisão melhor |
+| checklist por perfil de trabalhador, PME e RH ou DP | desempenho | mais perfil coberto, menos passo esquecido |
+| comparação de vigência lado a lado por tema | atrativa | mostra a virada sem o agente resumir de cabeça |
+| base info com versão, fontes e diff antes de responder | atrativa | o agente confere a base antes de aconselhar |
+| calendário de marcos em período de até 366 dias | indiferente | conveniência de consulta; mantida dentro da base versionada |
+| estimativa aritmética da semana contra 42 horas e 2 folgas | indiferente | apoio de conta; justificada com aviso de estimativa |
+| aceitar dado pessoal para personalizar conselho | reversa | criaria superfície de dado sensível sem necessidade; recusado |
+| inventar artigo ou fonte oficial não confirmada | reversa | destruiria a confiança na base; recusado |
+
+## ESP-01 Produto: CD3 (custo de atraso dividido pela duração)
+
+Custo de atraso por semana em ordem de grandeza declarada como estimativa de produto (unidade relativa de 1 a 10), sem dado financeiro medido. Duração até resultado utilizável em semanas. Fila ordenada da maior para a menor razão, com recálculo quando escopo ou prazo mudar. Fonte: Donald G. Reinertsen, The Principles of Product Development Flow, 2009.
+
+| Item candidato | Custo de atraso por semana (estimativa) | Duração até utilizável (semanas) | CD3 |
+|---|---:|---:|---:|
+| revisão da base a cada virada confirmada de regra | 10 | 1 | 10,00 |
+| aviso de base vencida quando a revisão atrasar | 9 | 1 | 9,00 |
+| exemplos de pergunta por data do fato | 6 | 1 | 6,00 |
+| novos temas só com pauta confirmada e vigência declarada | 8 | 2 | 4,00 |
+| diff legível entre versões da base | 5 | 2 | 2,50 |
+
+## ESP-01 Produto: pré-mortem
+
+Premissa: daqui a um ano o produto fracassou de forma espetacular e pública. Causas plausíveis específicas, escritas antes da discussão, agrupadas e convertidas em mitigação, sinal de alerta precoce ou decisão registrada com dono. Fonte: Gary Klein, Performing a Project Premortem, Harvard Business Review, setembro de 2007.
+
+- Causa: agente aplica a jornada de 42 horas a fato anterior a 16/12/2026. Resposta: mitigação: regra na data com antes e depois rotulados; dono: mantenedor.
+- Causa: item a verificar é citado como fato por resumo do agente. Resposta: mitigação: item fora das respostas como fato e rotulado na base info; dono: mantenedor.
+- Causa: licença paternidade de 10 dias é antecipada para dezembro. Resposta: mitigação: vigência de 01/01/2027 declarada na resposta; dono: mantenedor.
+- Causa: estimativa da semana é lida como regra oficial. Resposta: mitigação: aviso de estimativa em cada resposta; dono: mantenedor.
+- Causa: base envelhece e o agente volta a responder com regra velha. Resposta: sinal precoce: versão e data na base info; decisão: revisar a cada virada; dono: mantenedor.
+
+## ESP-01 Produto: mapeamento de suposições
+
+Cada crença classificada em desejabilidade, viabilidade ou factibilidade e posicionada por importância e por evidência observável. Opinião sem observação conta como ausência de evidência. O quadrante importante e sem evidência é testado primeiro, e a decisão de perseverar, pivotar ou encerrar fica registrada com o resultado do teste quando ele rodar. Fonte: David J. Bland e Alexander Osterwalder, Testing Business Ideas, Strategyzer.
+
+| Suposição | Tipo | Importância | Evidência observável | Teste | Decisão registrada |
+|---|---|---|---|---|---|
+| agente que aconselha trabalhador e PME precisa da regra na data do fato | desejabilidade | alta | sem evidência observável | teste do quadrante importante sem evidência: pergunta anterior à virada recebe regra anterior | perseverar se nenhuma resposta trocar a vigência; corrigir na mesma passada se trocar |
+| viradas são confirmáveis na pauta aprovada sem inventar fonte | factibilidade | alta | parcial, dados só da pauta do lote de 15/12/2026 | revisar a base a cada virada confirmada | perseverar mantendo a verificar fora das respostas |
+| servidor local gratuito sustenta manutenção sem receita | viabilidade | média | sem evidência observável | medir esforço de atualização da base por virada | perseverar enquanto couber em uma passada |
+| checklist por perfil muda o passo seguinte de quem pergunta | desejabilidade | média | sem evidência observável | teste de leitura do checklist por perfil | pivotar o checklist se não gerar ação |
+
+## ESP-01 Produto: mapa de impacto
+
+Objetivo mensurável: toda resposta pela data do fato, com fonte, data e aviso, e nenhum item a verificar como fato, conferido na base versionada e na suíte. Sem entrega órfã de objetivo, ator e impacto. Replanejamento registrado quando o impacto for atingido ou a entrega não mover o comportamento. Fonte: Gojko Adzic, Impact Mapping, gojko.net.
+
+| Ator | Impacto (mudança de comportamento observável) | Entregável | Suposição testável |
+|---|---|---|---|
+| agente de IA Aplicada | responde com a regra vigente na data do fato, não com a regra velha | ferramenta de regra na data com antes e depois | suposição testável: fato anterior à virada recebe regra anterior |
+| trabalhador e PME | recebem conselho com fonte e aviso de estimativa | resposta com fonte, data e aviso | suposição testável: nenhuma resposta sai sem os três |
+| mantenedor | atualiza a base só com virada confirmada | base versionada com diff e a verificar rotulado | suposição testável: item sem confirmação nunca vira fato |
+| RH ou DP | usa checklist do perfil antes da virada | checklist por perfil | suposição testável: o checklist cita a data da virada |

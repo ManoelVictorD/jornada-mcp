@@ -73,3 +73,18 @@ Nenhum arquivo de código, UI ou dado foi alterado nesta passada.
 ## Veredito ESP-20 em 2026-12-23 (frente RUNBOOK-B)
 
 ESP-20 PASSA em 2026-12-23: runbook generico substituido por roteiro especifico do jornada-mcp, com sintomas de vigencia errada e estimativa sem aviso, comandos reais check_data.py, update_snapshot.py e sync_demo_data.py, teste nas tres datas da virada e limiar de 1% do docs/SLO.md. Evidencia: docs/RUNBOOK.md neste commit e CI do HEAD.
+
+## ESP-01 aplicado e verificado em 2026-12-25 (passada das 06:15, grupo E)
+
+ESP-01 produto aplicado e verificado neste commit, filho direto do HEAD
+base `cc6086b9b06dce94f50cc073eda85b766808d3ff` relido no remoto antes da edição. As sete práticas do
+catálogo ESP-01, incluindo as inserções de 19 a 25/12, estão em
+`docs/PRODUTO.md` com conteúdo específico deste produto: feature toggles
+com ciclo de vida, árvore de oportunidade e solução com North Star
+registrada sem telemetria afirmada, Kano hipotético sem amostra com as
+classes obrigatória, desempenho, atrativa, indiferente e reversa, CD3
+ordenado, pré-mortem com dono, mapeamento de suposições com teste do
+quadrante importante sem evidência e mapa de impacto com ator, impacto,
+entregável e suposição testável. Nenhum número, usuário, métrica ou
+amostra inventado: hipótese registrada como hipótese. Vereditos
+existentes das demais disciplinas preservados sem alteração nesta passada.
