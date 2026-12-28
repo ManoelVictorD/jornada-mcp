@@ -119,3 +119,8 @@ screenshot tablet olhado.
 | AUD-07 Full-stack | PASSA | Explorador sobre snapshot renderizado na medição local; suíte verde. |
 | AUD-08 Arsenal/referências | PASSA | Estado inicial pré-renderizado (web.dev CLS) no bloco que deslocava, com regressão. |
 | AUD-09 Cético independente | PASSA | Re-medição pós-correção: CLS 0 nos 3 viewports, overflow 0, console 0. |
+
+
+## 2026-12-28, auditoria especializada 05:30 (axe nas 10 larguras da matriz)
+
+- Reprovação corrigida na mesma passada: AUD-04 axe serious scrollable-region-focusable em 320px: bloco de código rolável sem foco de teclado. Correção em `docs/index.html`; re-verificação por axe na largura reprovada e CI do novo HEAD registrados na evidência da auditoria do dia (goal seven-per-day-github-projects-program, hidden_files/auditoria-especializada-2026-12-28-0530/).
