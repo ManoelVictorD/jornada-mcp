@@ -12,9 +12,6 @@ from __future__ import annotations
 import signal
 from collections.abc import Callable
 from types import FrameType
-from typing import TypeVar
-
-T = TypeVar("T")
 
 SINAIS_DE_TERMINO = (signal.SIGTERM, signal.SIGINT)
 
@@ -31,7 +28,7 @@ def _manipulador(sinal: int, _quadro: FrameType | None) -> None:
     raise EncerramentoGracioso(sinal)
 
 
-def executar_com_encerramento_gracioso(funcao: Callable[[], T]) -> T | None:
+def executar_com_encerramento_gracioso[T](funcao: Callable[[], T]) -> T | None:
     """Roda a função com SIGTERM e SIGINT convertidos em saída limpa.
 
     Devolve o resultado da função, ou None quando o término veio de

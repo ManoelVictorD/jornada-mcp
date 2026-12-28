@@ -150,8 +150,6 @@ def run(transport: str = "stdio", host: str = "127.0.0.1", port: int = 8000) -> 
     elif transport == "sse":
         executar_com_encerramento_gracioso(lambda: mcp.run(transport="sse", host=host, port=port))
     elif transport == "streamable-http":
-        executar_com_encerramento_gracioso(
-            lambda: mcp.run(transport="streamable-http", host=host, port=port)
-        )
+        executar_com_encerramento_gracioso(lambda: mcp.run(transport="streamable-http", host=host, port=port))
     else:
         raise ValueError(f"Transporte desconhecido: {transport!r} (use stdio, sse ou streamable-http)")
