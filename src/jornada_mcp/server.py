@@ -14,6 +14,7 @@ from mcp.server.mcpserver import MCPServer
 from pydantic import ValidationError
 
 from . import tools as t
+from .encerramento import executar_com_encerramento_gracioso
 from .validation import (
     BuscaArgs,
     CalendarioArgs,
@@ -142,11 +143,15 @@ def jornada_base_info() -> str:
 
 
 def run(transport: str = "stdio", host: str = "127.0.0.1", port: int = 8000) -> None:
+    # ESP-10 (2026-12-28): SIGTERM e SIGINT encerram limpo em qualquer
+    # transporte, sem matar a resposta no meio da saída.
     if transport == "stdio":
-        mcp.run(transport="stdio")
+        executar_com_encerramento_gracioso(lambda: mcp.run(transport="stdio"))
     elif transport == "sse":
-        mcp.run(transport="sse", host=host, port=port)
+        executar_com_encerramento_gracioso(lambda: mcp.run(transport="sse", host=host, port=port))
     elif transport == "streamable-http":
-        mcp.run(transport="streamable-http", host=host, port=port)
+        executar_com_encerramento_gracioso(
+            lambda: mcp.run(transport="streamable-http", host=host, port=port)
+        )
     else:
         raise ValueError(f"Transporte desconhecido: {transport!r} (use stdio, sse ou streamable-http)")
