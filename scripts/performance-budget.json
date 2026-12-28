@@ -1,14 +1,14 @@
 {
-  "budgetBytes": 123370,
-  "measuredBytes": 98696,
+  "budgetBytes": 156431,
+  "measuredBytes": 125145,
   "roots": [
     "src",
     "docs"
   ],
   "perRootBytes": {
     "src": 35739,
-    "docs": 62957
+    "docs": 89406
   },
-  "method": "soma de bytes de src/docs/web/public existentes na arvore do HEAD; budget = medido x 1,25 (ratchet A86/F65, 2026-12-16); re-medido em 2026-12-19 (onda H1) apos secoes de auditoria em docs/ (medido anterior 78153, budget anterior 97692 estourado por 1004 bytes)",
+  "method": "soma de bytes de src/docs/web/public existentes na arvore do HEAD; budget = medido x 1,25 (ratchet A86/F65, 2026-12-16); re-medido em 2026-12-28 apos as secoes ESP-01 de porta falsa e Van Westendorp em docs/PRODUTO.md e docs/ESPECIALISTAS.md (medido 125145, budget anterior 123370 estourado por 1775 bytes)",
   "goal": "manter abaixo do budget; elevar somente com nova medicao registrada"
 }
