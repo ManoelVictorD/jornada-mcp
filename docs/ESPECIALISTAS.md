@@ -96,3 +96,32 @@ Veredito ESP-01: PASSA nesta passada, amarrado ao HEAD base `be72a0f6f01b2a8d60d
 ## ESP-08 a ESP-14, passada de 2026-12-28, frente B
 
 Vereditos amarrados ao HEAD base `23e70c228f553d50fbd6d64558b7872bf7164cf3` relido no remoto antes da edição. ESP-08 N/A nomeado: servidor MCP em Python, sem desktop Electron. ESP-09 N/A nomeado: nenhum firmware ou dispositivo, só snapshot de regras e transporte MCP. ESP-10 PASSA: SIGTERM e SIGINT encerram o transporte de forma limpa, provado por teste do manipulador de sinal. ESP-11 N/A nomeado após busca no código: nenhuma ferramenta devolve redirecionamento nem aceita destino de URL. ESP-12 PASSA: docs/BUILD-CONFIG.md com pins, ferramentas reais do CI e achados triados. ESP-13 PASSA: encarregado do artigo 41 indicado no PRIVACY.md, com o fluxo sem campo de identidade fundamentado. ESP-14 PASSA: teste de lista de verificação sobre a estimativa de semana contra 42 horas e 2 folgas.
+
+## ESP-15 a ESP-21 (2026-12-29)
+
+| Prática | Veredito | Registro |
+|---|---|---|
+| ESP-15 imagem responsiva | N/A | Página de apresentação sem imagem de conteúdo |
+| ESP-16 título por vista | PASSA | Título próprio em cada uma das quatro abas |
+| ESP-17 exceção não ignorada | PASSA | Navegação da QA registra a falha |
+| ESP-18 ambiente documentado | PASSA | .env.example novo e proteção no .gitignore |
+| ESP-19 revisão de dependência | PASSA | Conferida no CI, severidade alta bloqueia |
+| ESP-20 alerta acionável | PASSA | Critério próprio no docs/SLO.md |
+| ESP-21 esquema de dados de modelo | N/A | Base versionada, sem modelo servido |
+
+Na página de apresentação em docs/ não há imagem de conteúdo, só
+texto, cartões de ferramenta e o explorador da base, logo srcset e
+sizes não têm onde entrar (ESP-15). As quatro consultas do explorador
+ganharam título próprio ao trocar de aba, buscar regra, regra na
+data, estimativa da semana e prazos, para a aba do navegador dizer
+onde a pessoa está (ESP-16). A navegação inicial da QA visual que
+descartava o erro passou a registrar aviso nomeado antes de seguir
+para a leitura da tela (ESP-17). O .env.example nasceu com as
+variáveis das ferramentas de verificação e o .gitignore ganhou a
+proteção do .env com a exceção do exemplo (ESP-18). A revisão de
+dependência já estava no CI com bloqueio em severidade alta e ação
+fixada por SHA completo, conferida no texto do workflow (ESP-19). O
+SLO ganhou o critério de chamado ligado à vigência trocada na
+resposta (ESP-20). O servidor responde de base trabalhista
+versionada com fonte e data, sem treino e sem inferência, então não
+há esquema de dados de modelo a validar (ESP-21).

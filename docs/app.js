@@ -103,7 +103,17 @@ function prazos() {
   if (!base) return;
   mostrar(confirmados().filter((r) => ["jornada-42h-2026-12-16", "licenca-paternidade-10-dias-2027", "ferias-coletivas-dezembro", "esocial-dezembro"].includes(r.id)), "Sem marcos na base.");
 }
+const TITULOS_ABA = {
+  busca: "Buscar regra trabalhista · jornada-mcp",
+  data: "Regra na data do fato · jornada-mcp",
+  estimativa: "Estimativa da semana de 42 horas · jornada-mcp",
+  prazos: "Prazos e marcos da jornada · jornada-mcp",
+};
+
 function ativarAba(nome) {
+  // ESP-16 (2026-12-29): cada consulta tem titulo proprio, para a aba
+  // do navegador e o leitor de tela dizerem onde a pessoa esta.
+  document.title = TITULOS_ABA[nome] || document.title;
   for (const n of ["busca", "data", "estimativa", "prazos"]) {
     document.getElementById("aba-" + n).classList.toggle("ativa", n === nome);
     document.getElementById("aba-" + n).setAttribute("aria-selected", n === nome ? "true" : "false");
