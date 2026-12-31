@@ -155,3 +155,26 @@ Tarefa de escolha repetida: em cada tarefa, escolher entre três perfis completo
 - Simulação de preferência só dentro dos níveis testados, nunca extrapolada para nível, preço ou combinação fora da tarefa, e nunca lida como receita ou venda provada.
 - Decisão final cruzada com o custo de entregar cada nível escolhido e com teste real de compra ou uso antes de qualquer perfil virar oferta, plano ou preço público.
 - Registro do resultado: NÃO executado e sem coleta até 30/12/2026. Quando rodar, atributos, níveis, proibições, tarefas, perfil, tamanho da amostra, utilidades parciais, importâncias relativas, simulações dentro dos níveis testados e decisão tomada serão anotados nesta seção; até lá nenhuma utilidade, importância ou preferência é afirmada.
+
+## ESP-01 Produto: priorização MoSCoW por prazo fixo (passada de 31/12/2026)
+
+Prazo que manda nesta classificação: o prazo fixo é a entrada em vigência da próxima mudança de regra trabalhista já anunciada na pauta aprovada, janela declarada desta base versionada, porque agente que aconselha com regra velha no dia da virada erra justamente quando a pergunta aparece. A data é o marco declarado do produto, não promessa a cliente nomeado, e nenhum requisito abaixo inventa usuário, demanda, métrica ou preço. Fonte: Agile Business Consortium, What is MoSCoW Prioritization.
+
+Must Have, só o que sem ele a entrega perde o sentido ou fica ilegal, insegura ou inviável, somando no máximo sessenta por cento do esforço da janela:
+- resposta da regra na data do fato, com antes e depois da mudança e vigência declarada, porque sem vigência na data do fato a base responde certo para o dia errado.
+- item não confirmado fora da resposta afirmativa, com aviso de estimativa quando couber, porque afirmação inventada sobre jornada, férias ou licença vira conselho errado.
+- fonte oficial citada por regra, sem artigo fora da pauta aprovada, porque citação fabricada destrói a confiança de quem liga o agente.
+
+Should Have, importante e esperado, mas a entrega ainda se sustenta sem ele se a janela apertar:
+- linha do tempo das mudanças já anunciadas, porque ajuda a planejar a próxima virada, sem bloquear a resposta de hoje.
+- explorador da base na demonstração, porque mostra o conteúdo a quem avalia, embora o servidor já responda.
+
+Could Have, desejável e primeiro a sair, reservado em torno de vinte por cento do esforço como contingência da janela:
+- aviso quando uma regra da pauta mudar de estado de confirmação, porque mantém a equipe ciente, entra com a contingência da janela.
+- exemplos de pergunta e resposta por tema da pauta, porque acelera a integração do agente, não muda a regra.
+
+Won't Have this time, fora desta entrega com exclusão registrada para não voltar de forma informal:
+- aconselhamento jurídico individualizado ao trabalhador: exclusão registrada: base de regras informa, não advoga caso concreto.
+- cobertura de convenção coletiva por categoria nesta versão: exclusão registrada: cada categoria pede fonte própria e estouraria a janela da vigência.
+
+Na véspera da vigência, explorador e exemplos cedem; vigência na data do fato, item não confirmado fora da afirmação e fonte citada não cedem. O escopo encolhe para a data caber, e troca de categoria só com registro nesta seção.
