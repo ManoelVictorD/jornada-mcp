@@ -178,3 +178,21 @@ Won't Have this time, fora desta entrega com exclusão registrada para não volt
 - cobertura de convenção coletiva por categoria nesta versão: exclusão registrada: cada categoria pede fonte própria e estouraria a janela da vigência.
 
 Na véspera da vigência, explorador e exemplos cedem; vigência na data do fato, item não confirmado fora da afirmação e fonte citada não cedem. O escopo encolhe para a data caber, e troca de categoria só com registro nesta seção.
+
+## ESP-01 Produto: pontuação RICE e OKR (passada de 01/01/2027)
+
+Pontuação RICE das iniciativas reais deste produto, na fórmula Reach vezes Impact vezes Confidence dividido por Effort. Reach é alcance estimado por trimestre, Impact segue a escala de 0,25 a 3, Confidence é percentual de confiança na estimativa e Effort é semanas-pessoa. Todos os números são estimativa de planejamento declarada para ordenar o trabalho, nunca métrica de usuário coletada, porque nenhuma telemetria de uso existe hoje neste produto. Fonte do método: Intercom, RICE scoring model.
+
+| Iniciativa | Reach | Impact | Confidence | Effort | RICE | Leitura |
+|---|---|---|---|---|---|---|
+| linha do tempo das mudanças já anunciadas na pauta | 450 | 2 | 90% | 1 | 810 | quem liga o agente planeja a próxima virada em vez de ser surpreendido por ela |
+| exemplos de pergunta e resposta por tema da pauta | 550 | 1 | 90% | 1 | 495 | exemplo por tema mostra a fronteira entre fato, estimativa e silêncio |
+| aviso quando regra da pauta mudar de estado de confirmação | 400 | 3 | 70% | 2 | 420 | item que sai de a verificar para confirmado muda a resposta do agente |
+| explorador da base na demonstração | 500 | 1 | 90% | 2 | 225 | avaliar a base antes de ligar o agente reduz integração às cegas |
+| resposta comparando regra anterior e nova na mesma consulta | 380 | 2 | 60% | 3 | 152 | antes e depois lado a lado é a pergunta real no mês da virada |
+
+Ordenação resultante: 1º linha do tempo das mudanças já anunciadas na pauta (810); 2º exemplos de pergunta e resposta por tema da pauta (495); 3º aviso quando regra da pauta mudar de estado de confirmação (420); 4º explorador da base na demonstração (225); 5º resposta comparando regra anterior e nova na mesma consulta (152). Limiar de corte deste ciclo: RICE de pelo menos 322; acima dele a iniciativa entra na fila do ciclo, abaixo espera a próxima rodada de pontuação, sem entrar por entusiasmo informal. Recalcular qualquer número pede registro nesta seção com motivo, para a ordenação não mudar em silêncio.
+
+OKR do ciclo. Objetivo: Agente respondendo regra trabalhista na data do fato, com fonte citada e item não confirmado fora da afirmação.
+Resultados-chave: (1) linha de base hoje, base versionada com vigência entregue, sem linha do tempo das mudanças anunciadas; meta, linha do tempo publicada só com itens da pauta aprovada, cada um com estado de confirmação. (2) linha de base hoje, nenhuma contagem publicada de regras por estado; meta, contagem publicada e 100% das respostas afirmativas com fonte oficial citada e vigência declarada. (3) linha de base hoje, zero iniciativas acima do corte RICE entregues; meta, as duas primeiras da ordenação entregues com CI verde e nenhuma convenção coletiva fora da pauta entrando pela porta dos fundos.
+Sem coleta de consultas do agente, o OKR mede a base e a proveniência, que são o produto, e não uso inventado.
